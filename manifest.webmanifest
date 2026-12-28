@@ -1,0 +1,9 @@
+{
+  "name": "Korean Academy",
+  "short_name": "Korean Academy",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbfaff",
+  "theme_color": "#7657e8",
+  "description": "A colourful beginner Korean learning app"
+}

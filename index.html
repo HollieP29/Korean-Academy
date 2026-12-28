@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7657e8"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Korean Academy</title>
+<style>
+:root{--ink:#24213a;--muted:#77748b;--purple:#7657e8;--pink:#ff7da8;--blue:#68b7ed;--yellow:#ffd66b;--green:#76cfaa;--paper:#fbfaff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#7657e8,#a77be9 55%,#ff8bb0);color:white;padding:24px max(20px,calc((100vw - 1050px)/2));border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:1.2rem}.pill{background:#ffffff30;border:1px solid #ffffff55;padding:7px 12px;border-radius:99px;font-size:.82rem}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:26px 0 10px}header p{max-width:580px;color:#f4edff;margin:0}
+main{max-width:1050px;margin:22px auto;padding:0 18px 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-2px}
+.stat,.card{background:white;border:1px solid #eeeaf8;border-radius:19px;padding:16px;box-shadow:0 5px 18px #31215a0a}.stat b{display:block;font-size:1.4rem}.stat span,.muted{color:var(--muted);font-size:.86rem}
+nav{display:flex;gap:8px;overflow:auto;padding:18px 0 12px;position:sticky;top:0;background:var(--paper);z-index:5}
+nav button,.btn{border:0;border-radius:13px;padding:11px 14px;font-weight:700;background:#eee9ff;color:#5e45c4;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:var(--purple);color:white}.btn.alt{background:#fff0f5;color:#b74770}.btn:disabled{opacity:.45;cursor:not-allowed}
+section{display:none}section.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 0}
+h2{margin:0;font-size:1.45rem}h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feature{min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.emoji{font-size:1.8rem}.feature p{color:var(--muted);margin:4px 0 0;font-size:.9rem}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.hangul{font-size:clamp(2.5rem,10vw,4rem);font-weight:850;letter-spacing:.03em;color:var(--purple);text-align:center;margin:12px 0}
+.bigword{text-align:center;font-size:2rem;font-weight:800;color:var(--purple);margin:8px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #e5e0f1;border-radius:12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:90px} .progress{height:10px;border-radius:99px;background:#eeeaf7;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0}
+.lettergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.letter{padding:12px 4px;border:1px solid #eee8fa;border-radius:13px;background:#faf8ff;text-align:center;font-size:1.5rem;font-weight:800;color:#674acb;cursor:pointer}.letter small{display:block;font-size:.65rem;color:var(--muted);font-weight:500}
+.flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;background:linear-gradient(145deg,#fff,#f4efff)}
+.flash .hint{color:var(--muted);font-size:.85rem}.feedback{font-weight:700;margin-top:10px}
+.lesson{padding:13px;border-radius:14px;background:#f8f5ff;margin:9px 0}.lesson a{color:#6547cf;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lettergrid{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:520px){.stats{gap:7px}.stat{padding:12px}.stat b{font-size:1.15rem}.grid{grid-template-columns:1fr}.lettergrid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">🌸 Korean Academy</div><div class="pill">Your Korean journey</div></div>
+<h1>안녕하세요!<br>Let's learn Korean.</h1><p>Small steps, real progress. Learn Hangul, build vocabulary, listen, speak and enjoy Korean culture.</p></header>
+<main>
+<div class="stats">
+ <div class="stat"><b id="xp">0 XP</b><span>Learning points</span></div>
+ <div class="stat"><b id="streak">0 days</b><span>Study streak</span></div>
+ <div class="stat"><b id="level">Beginner</b><span>Your level</span></div>
+</div>
+<nav>
+<button class="active" data-tab="home">🏠 Home</button><button data-tab="hangul">🔤 Hangul</button><button data-tab="cards">🗂 Flashcards</button><button data-tab="speak">🎤 Speaking</button><button data-tab="grammar">🧩 Grammar</button><button data-tab="culture">🎬 Culture & videos</button><button data-tab="progress">📈 Progress</button>
+</nav>
+<section id="home" class="active">
+ <div class="section-title"><div><h2>Your learning dashboard</h2><div class="muted">A little Korean every day adds up.</div></div><span>✨</span></div>
+ <div class="grid">
+  <div class="card feature"><div class="emoji">🔤</div><div><h3>Hangul classroom</h3><p>Meet the letters, build syllables and practise reading.</p></div><button class="btn" onclick="showTab('hangul')">Start learning</button></div>
+  <div class="card feature"><div class="emoji">🗂️</div><div><h3>Vocabulary cards</h3><p>Learn useful words and test your memory.</p></div><button class="btn" onclick="showTab('cards')">Review cards</button></div>
+  <div class="card feature"><div class="emoji">🎤</div><div><h3>Speaking studio</h3><p>Listen to Korean and try speaking it aloud.</p></div><button class="btn" onclick="showTab('speak')">Practise speaking</button></div>
+  <div class="card feature"><div class="emoji">🎭</div><div><h3>K-drama conversations</h3><p>Try polite everyday expressions and mini dialogues.</p></div><button class="btn" onclick="showTab('speak')">Try a dialogue</button></div>
+  <div class="card feature"><div class="emoji">🎵</div><div><h3>K-pop vocabulary</h3><p>Explore music-related Korean words.</p></div><button class="btn" onclick="showTab('cards')">Learn words</button></div>
+  <div class="card feature"><div class="emoji">🏆</div><div><h3>Daily challenge</h3><p>Complete a quick task and earn 10 XP.</p></div><button class="btn alt" onclick="dailyChallenge()">Take challenge</button></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row between"><b>Today's learning goal</b><b id="goalLabel">0 / 3 activities</b></div><div class="progress" style="margin:10px 0"><span id="goalBar"></span></div><div class="muted">Try one Hangul activity, one flashcard round and one speaking exercise.</div></div>
+</section>
+<section id="hangul">
+ <div class="section-title"><div><h2>Hangul alphabet</h2><div class="muted">Tap a letter to hear its name and sound.</div></div></div>
+ <div class="card"><h3>Basic consonants</h3><div class="lettergrid" id="consonants"></div><h3 style="margin-top:18px">Basic vowels</h3><div class="lettergrid" id="vowels"></div><div class="lesson"><b>How syllable blocks work</b><p>Korean letters are grouped into blocks. For example, ㄱ + ㅏ makes 가. Try saying 가, 나, 다, 라, 마.</p><button class="btn primary" onclick="speak('가 나 다 라 마','ko-KR')">🔊 Hear syllables</button></div></div>
+ <button class="btn primary" style="margin-top:12px" onclick="completeActivity()">Mark Hangul practice complete (+5 XP)</button>
+</section>
+<section id="cards">
+ <div class="section-title"><div><h2>Vocabulary flashcards</h2><div class="muted">Tap the card to reveal the meaning.</div></div><span id="cardCount" class="muted"></span></div>
+ <div class="card flash" id="flashcard" onclick="flipCard()"><div class="hint">KOREAN WORD · TAP TO FLIP</div><div class="bigword" id="frontWord">안녕하세요</div><div class="hint" id="backWord">Hello</div></div>
+ <div class="row between" style="margin-top:12px"><button class="btn" onclick="prevCard()">← Previous</button><button class="btn primary" onclick="nextCard()">I know this ✓</button></div>
+ <div class="card" style="margin-top:14px"><h3>Topic deck: K-pop</h3><p class="muted">Useful words connected with music and performances.</p><div id="popWords"></div></div>
+</section>
+<section id="speak">
+ <div class="section-title"><div><h2>Speaking studio</h2><div class="muted">Listen, repeat and practise everyday phrases.</div></div></div>
+ <div class="card"><div class="muted">TODAY'S PHRASE</div><div class="hangul">안녕하세요</div><div style="text-align:center">Hello · Polite greeting</div><div class="row" style="justify-content:center;margin:14px 0"><button class="btn primary" onclick="speak('안녕하세요','ko-KR')">🔊 Listen</button><button class="btn alt" onclick="startRecognition()">🎙 Try saying it</button></div><div id="speechResult" class="feedback" aria-live="polite">Your speech practice result will appear here if your browser supports speech recognition.</div></div>
+ <div class="card" style="margin-top:14px"><h3>Mini conversation</h3><div class="lesson"><b>A:</b> 안녕하세요!<br><span class="muted">Hello!</span></div><div class="lesson"><b>B:</b> 안녕하세요. 만나서 반가워요.<br><span class="muted">Hello. Nice to meet you.</span></div><button class="btn" onclick="speak('안녕하세요. 만나서 반가워요.','ko-KR')">🔊 Hear the dialogue</button></div>
+ <div class="card" style="margin-top:14px"><h3>Conversation tutor</h3><p class="muted">Choose a reply to continue a beginner conversation.</p><p><b>안녕하세요! 이름이 뭐예요?</b><br><span class="muted">Hello! What's your name?</span></p><input id="nameAnswer" placeholder="Type your name in Korean or English"><button class="btn primary" style="margin-top:8px" onclick="replyTutor()">Send reply</button><div id="tutorReply" class="feedback"></div></div>
+</section>
+<section id="grammar">
+ <div class="section-title"><div><h2>Grammar games</h2><div class="muted">Build a sentence one piece at a time.</div></div></div>
+ <div class="card"><h3>Choose the polite ending</h3><p>안녕하___</p><div class="row"><button class="btn" onclick="grammarAnswer('세요')">세요</button><button class="btn" onclick="grammarAnswer('니다')">니다</button><button class="btn" onclick="grammarAnswer('고')">고</button></div><div id="grammarFeedback" class="feedback"></div></div>
+ <div class="card" style="margin-top:14px"><h3>Word order tip</h3><p>Korean commonly places the verb at the end of a sentence.</p><p><b>저는 한국어를 공부해요.</b><br><span class="muted">I study Korean.</span></p><button class="btn" onclick="speak('저는 한국어를 공부해요.','ko-KR')">🔊 Listen</button></div>
+</section>
+<section id="culture">
+ <div class="section-title"><div><h2>Korean culture & video classroom</h2><div class="muted">Explore language in everyday life.</div></div></div>
+ <div class="grid">
+  <div class="card"><div class="emoji">🙇</div><h3>Greetings & manners</h3><p class="muted">Learn why polite speech and greetings matter.</p></div>
+  <div class="card"><div class="emoji">🍚</div><h3>Food culture</h3><p class="muted">Discover common dishes and table customs.</p></div>
+  <div class="card"><div class="emoji">🎤</div><h3>K-pop language</h3><p class="muted">Understand words used around music and fandom.</p></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Free video lessons</h3>
+  <div class="lesson"><b>GO! Billy Korean – Learn Hangul</b><p class="muted">Beginner-friendly explanations of the Korean writing system.</p><a href="https://www.youtube.com/@GoBillyKorean" target="_blank" rel="noopener">Open video lessons ↗</a></div>
+  <div class="lesson"><b>Talk To Me In Korean</b><p class="muted">Listening and beginner Korean lesson videos.</p><a href="https://www.youtube.com/@talktomeinkorean" target="_blank" rel="noopener">Open video lessons ↗</a></div>
+  <div class="lesson"><b>Learn Korean with KoreanClass101</b><p class="muted">Vocabulary, listening and conversation videos.</p><a href="https://www.youtube.com/@KoreanClass101" target="_blank" rel="noopener">Open video lessons ↗</a></div>
+ </div>
+</section>
+<section id="progress">
+ <div class="section-title"><div><h2>Your progress</h2><div class="muted">Your progress is saved on this device.</div></div></div>
+ <div class="card"><div class="row between"><b>Current level</b><b id="levelDetail">Beginner</b></div><div class="progress" style="margin:12px 0"><span id="levelBar"></span></div><p class="muted" id="xpNext">Earn XP by completing learning activities.</p><hr style="border:0;border-top:1px solid #eeeaf8;margin:18px 0"><div class="row between"><span>Activities completed</span><b id="activities">0</b></div><div class="row between"><span>Flashcards reviewed</span><b id="reviewed">0</b></div><div class="row between"><span>Daily challenges</span><b id="challenges">0</b></div><button class="btn" style="margin-top:16px" onclick="resetProgress()">Reset progress</button></div>
+</section>
+<footer>Korean Academy · Beginner learning prototype · Keep practising a little every day 🌷</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('ka-progress')||'{"xp":0,"activities":0,"reviewed":0,"challenges":0,"streak":0,"lastDay":""}');
+function save(){localStorage.setItem('ka-progress',JSON.stringify(data));renderStats()}
+function renderStats(){let level=data.xp>=200?'Level 3 · Explorer':data.xp>=75?'Level 2 · Builder':'Level 1 · Beginner';$('xp').textContent=data.xp+' XP';$('streak').textContent=data.streak+' days';$('level').textContent=level;$('levelDetail').textContent=level;$('activities').textContent=data.activities;$('reviewed').textContent=data.reviewed;$('challenges').textContent=data.challenges;let pct=Math.min(100,(data.xp%75)/75*100);$('levelBar').style.width=pct+'%';$('xpNext').textContent=data.xp>=200?'Amazing progress! Keep exploring.':(75-data.xp%75)+' XP until your next level.';$('goalLabel').textContent=Math.min(3,data.activities)+' / 3 activities';$('goalBar').style.width=Math.min(100,data.activities/3*100)+'%'}
+function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function speak(text,lang){if(!('speechSynthesis'in window)){alert('Speech playback is not supported in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang||'ko-KR';u.rate=.82;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}
+const cons=[['ㄱ','g/k'],['ㄴ','n'],['ㄷ','d/t'],['ㄹ','r/l'],['ㅁ','m'],['ㅂ','b/p'],['ㅅ','s'],['ㅇ','silent/ng'],['ㅈ','j'],['ㅊ','ch'],['ㅋ','k'],['ㅌ','t'],['ㅍ','p'],['ㅎ','h']];
+const vows=[['ㅏ','a'],['ㅑ','ya'],['ㅓ','eo'],['ㅕ','yeo'],['ㅗ','o'],['ㅛ','yo'],['ㅜ','u'],['ㅠ','yu'],['ㅡ','eu'],['ㅣ','i']];
+function makeLetters(id,arr){$(id).innerHTML=arr.map(([l,s])=>`<button class="letter" onclick="speak('${l}','ko-KR')">${l}<small>${s}</small></button>`).join('')}
+makeLetters('consonants',cons);makeLetters('vowels',vows);
+const cards=[['안녕하세요','Hello'],['감사합니다','Thank you'],['네','Yes'],['아니요','No'],['물','Water'],['친구','Friend'],['사랑','Love'],['학교','School'],['노래','Song'],['춤','Dance'],['가수','Singer'],['무대','Stage']];
+let ci=0,flipped=false;
+function drawCard(){$('frontWord').textContent=flipped?cards[ci][1]:cards[ci][0];$('backWord').textContent=flipped?cards[ci][0]:'Tap to reveal the meaning';$('cardCount').textContent=(ci+1)+' / '+cards.length}
+function flipCard(){flipped=!flipped;drawCard();if(flipped)speak(cards[ci][0],'ko-KR')}
+function nextCard(){data.reviewed++;data.xp+=2;ci=(ci+1)%cards.length;flipped=false;drawCard();save()}
+function prevCard(){ci=(ci+cards.length-1)%cards.length;flipped=false;drawCard()}
+$('popWords').innerHTML=cards.slice(8).map(c=>`<div class="row between"><b>${c[0]}</b><span class="muted">${c[1]}</span><button class="btn" onclick="speak('${c[0]}','ko-KR')">🔊</button></div>`).join('');
+function completeActivity(){data.activities++;data.xp+=5;save();alert('Great work! +5 XP')}
+function dailyChallenge(){data.challenges++;data.xp+=10;data.activities++;save();alert('Daily challenge complete! Say 안녕하세요 aloud three times. +10 XP')}
+function grammarAnswer(a){$('grammarFeedback').textContent=a==='세요'?'Correct! 안녕하세요 is the polite greeting. +5 XP':'Try again. The polite greeting ends with 세요.';if(a==='세요'){data.xp+=5;data.activities++;save()}}
+function replyTutor(){let n=$('nameAnswer').value.trim();$('tutorReply').textContent=n?'좋아요, '+n+'! 만나서 반가워요. (Great, '+n+'! Nice to meet you.)':'Type a name first.';if(n){speak('만나서 반가워요','ko-KR');data.xp+=2;save()}}
+function startRecognition(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('speechResult').textContent='Speech recognition is not available in this browser. You can still listen and repeat, or try a supported browser.';return}let r=new SR();r.lang='ko-KR';r.interimResults=false;r.onresult=e=>{let t=e.results[0][0].transcript;$('speechResult').textContent='I heard: '+t+(t.includes('안녕하세요')?' — Great attempt!':' — Nice try! Listen once more and repeat.');data.xp+=3;save()};r.onerror=()=>{$('speechResult').textContent='I could not detect that clearly. Try again in a quiet place.'};r.start()}
+function resetProgress(){if(confirm('Reset all saved progress on this device?')){data={xp:0,activities:0,reviewed:0,challenges:0,streak:0,lastDay:''};save()}}
+drawCard();renderStats();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
