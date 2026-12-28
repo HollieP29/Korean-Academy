@@ -28,6 +28,7 @@ textarea{min-height:90px} .progress{height:10px;border-radius:99px;background:#e
 .flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;background:linear-gradient(145deg,#fff,#f4efff)}
 .flash .hint{color:var(--muted);font-size:.85rem}.feedback{font-weight:700;margin-top:10px}
 .lesson{padding:13px;border-radius:14px;background:#f8f5ff;margin:9px 0}.lesson a{color:#6547cf;font-weight:700}
+.hangul-tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}.hangul-tabs button{border:0;border-radius:12px;padding:10px 13px;background:#eee9ff;color:#5e45c4;font-weight:750;white-space:nowrap}.hangul-tabs button.active{background:var(--purple);color:#fff}.hangul-panel{display:none}.hangul-panel.active{display:block}.letter:focus,.btn:focus{outline:3px solid #ffd66b;outline-offset:2px}.builder-preview{font-size:3.6rem;text-align:center;color:var(--purple);font-weight:850;padding:12px}.quiz-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quiz-options button{font-size:1.6rem;padding:14px 4px;border:1px solid #eee8fa;border-radius:13px;background:#faf8ff;color:#674acb;font-weight:800}.tiny-note{font-size:.82rem;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lettergrid{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:520px){.stats{gap:7px}.stat{padding:12px}.stat b{font-size:1.15rem}.grid{grid-template-columns:1fr}.lettergrid{grid-template-columns:repeat(4,1fr)}}
@@ -57,9 +58,26 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
  <div class="card" style="margin-top:14px"><div class="row between"><b>Today's learning goal</b><b id="goalLabel">0 / 3 activities</b></div><div class="progress" style="margin:10px 0"><span id="goalBar"></span></div><div class="muted">Try one Hangul activity, one flashcard round and one speaking exercise.</div></div>
 </section>
 <section id="hangul">
- <div class="section-title"><div><h2>Hangul alphabet</h2><div class="muted">Tap a letter to hear its name and sound.</div></div></div>
- <div class="card"><h3>Basic consonants</h3><div class="lettergrid" id="consonants"></div><h3 style="margin-top:18px">Basic vowels</h3><div class="lettergrid" id="vowels"></div><div class="lesson"><b>How syllable blocks work</b><p>Korean letters are grouped into blocks. For example, ㄱ + ㅏ makes 가. Try saying 가, 나, 다, 라, 마.</p><button class="btn primary" onclick="speak('가 나 다 라 마','ko-KR')">🔊 Hear syllables</button></div></div>
- <button class="btn primary" style="margin-top:12px" onclick="completeActivity()">Mark Hangul practice complete (+5 XP)</button>
+ <div class="section-title"><div><h2>Hangul Academy · Beginner</h2><div class="muted">Learn the Korean alphabet in small, friendly steps.</div></div><span>🌱</span></div>
+ <div class="card"><div class="row between"><b>Your Hangul pathway</b><span class="pill" style="background:#f1edff;color:#6547cf;border-color:#e5defb">3 lessons</span></div><div class="progress" style="margin:10px 0"><span id="hangulPathBar" style="width:0%"></span></div><div class="tiny-note" id="hangulPathLabel">Start with consonants, then vowels, then build syllables.</div></div>
+ <div class="hangul-tabs" role="tablist"><button class="active" data-hlesson="consonantLesson">1 · Consonants</button><button data-hlesson="vowelLesson">2 · Vowels</button><button data-hlesson="blockLesson">3 · Syllable blocks</button><button data-hlesson="quizLesson">⭐ Quick quiz</button></div>
+ <div id="consonantLesson" class="hangul-panel active">
+  <div class="card"><h3>Lesson 1: Basic consonants</h3><p class="muted">Tap any letter to hear it. The English hints are only rough guides; Korean sounds do not match English letters exactly.</p><div class="lettergrid" id="consonants"></div><div class="lesson"><b>Remember</b><p>Start by recognising the shape and listening to the sound. You do not need to memorise everything at once.</p></div><button class="btn primary" onclick="finishHangulLesson(0)">I practised consonants · +5 XP</button></div>
+ </div>
+ <div id="vowelLesson" class="hangul-panel">
+  <div class="card"><h3>Lesson 2: Basic vowels</h3><p class="muted">Tap a vowel to hear it. Try noticing the difference between the vowel shapes.</p><div class="lettergrid" id="vowels"></div><div class="lesson"><b>Helpful tip</b><p>ㅏ and ㅓ are different vowels. Listen to them separately and practise recognising each symbol.</p></div><button class="btn primary" onclick="finishHangulLesson(1)">I practised vowels · +5 XP</button></div>
+ </div>
+ <div id="blockLesson" class="hangul-panel">
+  <div class="card"><h3>Lesson 3: Build a syllable</h3><p class="muted">Korean letters join together into square-shaped syllable blocks. Choose one consonant and one vowel.</p>
+   <div class="grid"><div><label for="buildConsonant" class="muted">Choose a consonant</label><select id="buildConsonant" onchange="updateBuilder()"></select></div><div><label for="buildVowel" class="muted">Choose a vowel</label><select id="buildVowel" onchange="updateBuilder()"></select></div></div>
+   <div class="builder-preview" id="builderPreview">가</div><p class="tiny-note" id="builderExplain">ㄱ + ㅏ = 가</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="speak($('builderPreview').textContent,'ko-KR')">🔊 Hear syllable</button><button class="btn" onclick="randomBuilder()">🎲 Random syllable</button></div>
+   <div class="lesson"><b>Try reading</b><p style="font-size:1.5rem;font-weight:800;letter-spacing:.18em">가　나　다　라　마</p><button class="btn" onclick="speak('가 나 다 라 마','ko-KR')">🔊 Listen</button></div><button class="btn primary" onclick="finishHangulLesson(2)">I practised syllable blocks · +5 XP</button>
+  </div>
+ </div>
+ <div id="quizLesson" class="hangul-panel">
+  <div class="card"><h3>Quick recognition quiz</h3><p class="muted">Choose the letter that matches the sound hint.</p><div class="bigword" id="hangulQuestion">Find: n</div><div class="quiz-options" id="hangulOptions"></div><div class="feedback" id="hangulQuizFeedback" aria-live="polite">Ready when you are!</div><div class="row between" style="margin-top:12px"><span class="tiny-note" id="hangulQuizScore">0 correct</span><button class="btn primary" onclick="newHangulQuestion()">Next question →</button></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><b>Learning reminder</b><p class="muted">Romanised hints are approximate. Listening to Korean audio and learning the Hangul shapes will help more than relying on English spellings.</p></div>
 </section>
 <section id="cards">
  <div class="section-title"><div><h2>Vocabulary flashcards</h2><div class="muted">Tap the card to reveal the meaning.</div></div><span id="cardCount" class="muted"></span></div>
@@ -109,6 +127,17 @@ const cons=[['ㄱ','g/k'],['ㄴ','n'],['ㄷ','d/t'],['ㄹ','r/l'],['ㅁ','m'],['
 const vows=[['ㅏ','a'],['ㅑ','ya'],['ㅓ','eo'],['ㅕ','yeo'],['ㅗ','o'],['ㅛ','yo'],['ㅜ','u'],['ㅠ','yu'],['ㅡ','eu'],['ㅣ','i']];
 function makeLetters(id,arr){$(id).innerHTML=arr.map(([l,s])=>`<button class="letter" onclick="speak('${l}','ko-KR')">${l}<small>${s}</small></button>`).join('')}
 makeLetters('consonants',cons);makeLetters('vowels',vows);
+const hLessonButtons=document.querySelectorAll('[data-hlesson]');
+hLessonButtons.forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.hangul-panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.hlesson));hLessonButtons.forEach(x=>x.classList.toggle('active',x===b))}));
+let hangulDone=JSON.parse(localStorage.getItem('ka-hangul-done')||'[false,false,false]');
+function updateHangulPath(){let n=hangulDone.filter(Boolean).length;$('hangulPathBar').style.width=(n/3*100)+'%';$('hangulPathLabel').textContent=n===3?'All three beginner lessons practised — excellent work!':n+' of 3 lessons practised. Keep going at your own pace.'}
+function finishHangulLesson(i){if(!hangulDone[i]){hangulDone[i]=true;localStorage.setItem('ka-hangul-done',JSON.stringify(hangulDone));data.xp+=5;data.activities++;save();updateHangulPath();alert('Lesson practice saved! +5 XP')}else{alert('You have already completed this practice. You can repeat it any time!')}}
+function fillBuilder(){ $('buildConsonant').innerHTML=cons.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('');$('buildVowel').innerHTML=vows.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('');updateBuilder() }
+function updateBuilder(){if(!$('buildConsonant'))return;let c=$('buildConsonant').value||'ㄱ',v=$('buildVowel').value||'ㅏ';let syllable=String.fromCharCode(0xAC00+(cons.findIndex(x=>x[0]===c)*21+vows.findIndex(x=>x[0]===v))*28);$('builderPreview').textContent=syllable;$('builderExplain').textContent=c+' + '+v+' = '+syllable}
+function randomBuilder(){$('buildConsonant').selectedIndex=Math.floor(Math.random()*cons.length);$('buildVowel').selectedIndex=Math.floor(Math.random()*vows.length);updateBuilder()}
+let hqAnswer='',hqScore=0;function newHangulQuestion(){let pool=[...cons,...vows],q=pool[Math.floor(Math.random()*pool.length)];hqAnswer=q[0];$('hangulQuestion').textContent='Find the letter: '+q[1];let opts=[q];while(opts.length<4){let x=pool[Math.floor(Math.random()*pool.length)];if(!opts.some(y=>y[0]===x[0]))opts.push(x)}opts.sort(()=>Math.random()-.5);$('hangulOptions').innerHTML=opts.map(x=>`<button onclick="answerHangul('${x[0]}')">${x[0]}</button>`).join('');$('hangulQuizFeedback').textContent='Choose one answer.'}
+function answerHangul(letter){if(letter===hqAnswer){$('hangulQuizFeedback').textContent='Correct! Great recognition. +2 XP';hqScore++;data.xp+=2;data.activities++;save()}else{$('hangulQuizFeedback').textContent='Good try! The correct letter was '+hqAnswer+'. Listen and try another.'} $('hangulQuizScore').textContent=hqScore+' correct';document.querySelectorAll('#hangulOptions button').forEach(b=>b.disabled=true)}
+fillBuilder();newHangulQuestion();updateHangulPath();
 const cards=[['안녕하세요','Hello'],['감사합니다','Thank you'],['네','Yes'],['아니요','No'],['물','Water'],['친구','Friend'],['사랑','Love'],['학교','School'],['노래','Song'],['춤','Dance'],['가수','Singer'],['무대','Stage']];
 let ci=0,flipped=false;
 function drawCard(){$('frontWord').textContent=flipped?cards[ci][1]:cards[ci][0];$('backWord').textContent=flipped?cards[ci][0]:'Tap to reveal the meaning';$('cardCount').textContent=(ci+1)+' / '+cards.length}

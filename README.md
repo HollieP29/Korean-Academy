@@ -9,6 +9,8 @@ A responsive, installable web-app starter for learning Korean.
 - On Android: open the hosted site in Chrome and use Install app / Add to Home Screen.
 
 ## Included
+- Hangul Academy beginner pathway: consonants, vowels, syllable builder and recognition quiz
+- Hangul lesson completion saved locally with XP rewards
 - Hangul consonant and vowel click-to-hear practice
 - Korean text-to-speech where a Korean voice is available
 - Speech recognition where the browser supports it
