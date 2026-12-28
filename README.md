@@ -1,22 +1,20 @@
-# Korean Academy
+# Korean Academy — Version 3
 
-A responsive, installable web-app starter for learning Korean.
+A responsive beginner Korean learning web app.
 
-## Run it
-- Open `index.html` in a modern browser for a quick preview.
-- For install/offline features, serve this folder from an HTTPS host (or localhost).
-- On iPhone/iPad: open the hosted site in Safari, tap Share, then Add to Home Screen.
-- On Android: open the hosted site in Chrome and use Install app / Add to Home Screen.
+## Version 3 updates
+- Adds a fourth Hangul lesson: guided reading practice for 가, 나, 다, 라, 마.
+- Adds a short syllable recognition check.
+- Expands Hangul pathway tracking from three to four lessons.
+- Fixes syllable-builder consonant mapping so the 14 basic consonants generate the correct Hangul syllables.
+- Keeps the existing flashcards, speaking, grammar, culture and progress sections.
 
-## Included
-- Hangul Academy beginner pathway: consonants, vowels, syllable builder and recognition quiz
-- Hangul lesson completion saved locally with XP rewards
-- Hangul consonant and vowel click-to-hear practice
-- Korean text-to-speech where a Korean voice is available
-- Speech recognition where the browser supports it
-- Flashcards, K-pop vocabulary, grammar mini-game
-- Conversation prompts, video lesson links, progress and XP
-- Local progress saved in the browser
+## Update your existing GitHub Pages website
+1. Download and unzip this folder.
+2. Open the `Korean_Academy` folder inside it.
+3. In your existing GitHub repository, choose Add file → Upload files.
+4. Upload `index.html` and `sw.js` from this folder, replacing the existing files. Keep `manifest.webmanifest` unchanged.
+5. Commit the changes. After Pages finishes deploying, open `https://holliep29.github.io/Korean-Academy/?version=3` in Safari.
 
-## Important limitations
-This is a working first prototype, not a published App Store / Google Play app. Browser speech recognition support varies by device and browser. Pronunciation feedback is not an expert phonetic assessment. Progress is stored locally on each device and does not sync between devices yet. The video section links to free lesson channels; it does not host or embed copyrighted videos.
+## Notes
+This is a web app/PWA prototype, not a native App Store app. Speech features depend on browser and device support. Progress is stored locally in the browser on the device being used.
