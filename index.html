@@ -259,7 +259,7 @@ function showWritingHistory(){let history={};try{history=JSON.parse(localStorage
 
 const writingCanvas=$('writingCanvas');if(writingCanvas){writingCanvas.addEventListener('pointerdown',startWriting);writingCanvas.addEventListener('pointermove',moveWriting);writingCanvas.addEventListener('pointerup',stopWriting);writingCanvas.addEventListener('pointercancel',stopWriting);window.addEventListener('resize',()=>{if(document.getElementById('writingLesson').classList.contains('active'))setupWritingCanvas()})}
 const writingTab=document.querySelector('[data-hlesson="writingLesson"]');if(writingTab)writingTab.addEventListener('click',()=>setTimeout(setupWritingCanvas,30));$('writingCharacter').addEventListener('change',()=>{clearWritingCanvas();drawWritingGuide()});
-fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();showWritingHistory();renderCourseUnits();selectCourseUnit(0);
+fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();showWritingHistory();
 
 const courseUnits=[
  {title:'Greetings',icon:'👋',intro:'Say hello, goodbye and thank you politely.',ko:'안녕하세요',roman:'annyeonghaseyo',meaning:'Hello',tip:'안녕하세요 is a polite greeting. 감사합니다 means “thank you”.',question:'What does 감사합니다 mean?',options:['Thank you','Goodbye','Water','Friend'],answer:'Thank you'},
@@ -279,6 +279,7 @@ function answerCourse(answer){const u=courseUnits[currentCourseUnit];if(answer==
 function completeCourseUnit(){if(!courseDone[currentCourseUnit]){courseDone[currentCourseUnit]=true;localStorage.setItem('ka-course-done',JSON.stringify(courseDone));data.xp+=10;data.activities++;save();renderCourseUnits();$('courseFeedback').textContent='Unit completed! +10 XP. You can revisit it whenever you like.'}else $('courseFeedback').textContent='This unit is already marked complete. You can practise it again.'}
 function previousCourseUnit(){selectCourseUnit((currentCourseUnit+courseUnits.length-1)%courseUnits.length)}
 function nextCourseUnit(){selectCourseUnit((currentCourseUnit+1)%courseUnits.length)}
+renderCourseUnits();selectCourseUnit(0);
 
 const cards=[['안녕하세요','Hello'],['감사합니다','Thank you'],['네','Yes'],['아니요','No'],['물','Water'],['친구','Friend'],['사랑','Love'],['학교','School'],['노래','Song'],['춤','Dance'],['가수','Singer'],['무대','Stage']];
 let ci=0,flipped=false;

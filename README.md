@@ -1,8 +1,8 @@
-# Korean Academy — Version 4.0
+# Korean Academy — Version 4.0.1
 
 A responsive beginner Korean learning web app.
 
-## Version 4.0 — Guided Korean course
+## Version 4.0.1 — Guided Korean course
 - Adds a dedicated six-unit beginner course: greetings, introductions, numbers, food and ordering, places and directions, and daily life.
 - Each unit includes a Korean phrase, romanisation, English meaning, a study tip, audio playback and a short knowledge check.
 - Learners can move between units and mark units complete for XP.
