@@ -29,6 +29,7 @@ textarea{min-height:90px} .progress{height:10px;border-radius:99px;background:#e
 .flash .hint{color:var(--muted);font-size:.85rem}.feedback{font-weight:700;margin-top:10px}
 .lesson{padding:13px;border-radius:14px;background:#f8f5ff;margin:9px 0}.lesson a{color:#6547cf;font-weight:700}
 .hangul-tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}.hangul-tabs button{border:0;border-radius:12px;padding:10px 13px;background:#eee9ff;color:#5e45c4;font-weight:750;white-space:nowrap}.hangul-tabs button.active{background:var(--purple);color:#fff}.hangul-panel{display:none}.hangul-panel.active{display:block}.letter:focus,.btn:focus{outline:3px solid #ffd66b;outline-offset:2px}.builder-preview{font-size:3.6rem;text-align:center;color:var(--purple);font-weight:850;padding:12px}.quiz-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quiz-options button{font-size:1.6rem;padding:14px 4px;border:1px solid #eee8fa;border-radius:13px;background:#faf8ff;color:#674acb;font-weight:800}.tiny-note{font-size:.82rem;color:var(--muted)}
+.course-unit{border:1px solid #eee8fa;border-radius:16px;background:#fff;padding:14px;text-align:left;cursor:pointer;color:var(--ink)}.course-unit.active{border:2px solid var(--purple);background:#faf7ff}.course-unit b{display:block;margin:4px 0}.course-unit small{color:var(--muted)}.course-unit.done:after{content:" ✓";color:#26966b;font-weight:800}.course-unit:focus{outline:3px solid #ffd66b;outline-offset:2px}
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lettergrid{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:520px){.stats{gap:7px}.stat{padding:12px}.stat b{font-size:1.15rem}.grid{grid-template-columns:1fr}.lettergrid{grid-template-columns:repeat(4,1fr)}}
@@ -43,11 +44,12 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
  <div class="stat"><b id="level">Beginner</b><span>Your level</span></div>
 </div>
 <nav>
-<button class="active" data-tab="home">🏠 Home</button><button data-tab="hangul">🔤 Hangul</button><button data-tab="cards">🗂 Flashcards</button><button data-tab="speak">🎤 Speaking</button><button data-tab="grammar">🧩 Grammar</button><button data-tab="culture">🎬 Culture & videos</button><button data-tab="progress">📈 Progress</button>
+<button class="active" data-tab="home">🏠 Home</button><button data-tab="course">📚 Korean course</button><button data-tab="hangul">🔤 Hangul</button><button data-tab="cards">🗂 Flashcards</button><button data-tab="speak">🎤 Speaking</button><button data-tab="grammar">🧩 Grammar</button><button data-tab="culture">🎬 Culture & videos</button><button data-tab="progress">📈 Progress</button>
 </nav>
 <section id="home" class="active">
  <div class="section-title"><div><h2>Your learning dashboard</h2><div class="muted">A little Korean every day adds up.</div></div><span>✨</span></div>
  <div class="grid">
+  <div class="card feature"><div class="emoji">📚</div><div><h3>Complete Korean course</h3><p>Follow a guided beginner pathway with lessons, listening and mini-tests.</p></div><button class="btn primary" onclick="showTab('course')">Open course</button></div>
   <div class="card feature"><div class="emoji">🔤</div><div><h3>Hangul classroom</h3><p>Meet the letters, build syllables and practise reading.</p></div><button class="btn" onclick="showTab('hangul')">Start learning</button></div>
   <div class="card feature"><div class="emoji">🗂️</div><div><h3>Vocabulary cards</h3><p>Learn useful words and test your memory.</p></div><button class="btn" onclick="showTab('cards')">Review cards</button></div>
   <div class="card feature"><div class="emoji">🎤</div><div><h3>Speaking studio</h3><p>Listen to Korean and try speaking it aloud.</p></div><button class="btn" onclick="showTab('speak')">Practise speaking</button></div>
@@ -57,6 +59,19 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
  </div>
  <div class="card" style="margin-top:14px"><div class="row between"><b>Today's learning goal</b><b id="goalLabel">0 / 3 activities</b></div><div class="progress" style="margin:10px 0"><span id="goalBar"></span></div><div class="muted">Try one Hangul activity, one flashcard round and one speaking exercise.</div></div>
 </section>
+
+<section id="course">
+ <div class="section-title"><div><h2>Complete Korean course · Version 4.0</h2><div class="muted">A guided beginner pathway from first phrases to everyday conversations.</div></div><span>📚</span></div>
+ <div class="card"><div class="row between"><b>Your course progress</b><b id="courseProgressLabel">0 of 6 units</b></div><div class="progress" style="margin:10px 0"><span id="courseProgressBar"></span></div><p class="tiny-note">Work through the units in order or revisit any lesson whenever you like. Your completed units are saved on this device.</p></div>
+ <div class="grid" id="courseUnits" style="margin-top:14px"></div>
+ <div class="card" style="margin-top:14px"><div class="row between"><h3 id="courseLessonTitle">Unit 1 · Greetings</h3><span class="pill" style="background:#f1edff;color:#6547cf;border-color:#e5defb" id="courseLessonLevel">Beginner</span></div><p class="muted" id="courseLessonIntro">Learn your first polite Korean greeting.</p>
+ <div class="lesson"><b id="courseKorean">안녕하세요</b><div class="muted" id="courseRoman">annyeonghaseyo</div><div id="courseMeaning">Hello</div><button class="btn" style="margin-top:8px" onclick="speak(document.getElementById('courseKorean').textContent,'ko-KR')">🔊 Listen</button></div>
+ <div class="lesson"><b>Remember</b><p id="courseTip" class="muted" style="margin:5px 0 0">This is a polite greeting you can use in many everyday situations.</p></div>
+ <h3 style="margin-top:16px">Quick check</h3><p id="courseQuestion">What does 안녕하세요 mean?</p><div id="courseOptions" class="quiz-options"></div><div id="courseFeedback" class="feedback" aria-live="polite">Choose an answer to check your understanding.</div>
+ <div class="row between" style="margin-top:14px"><button class="btn" onclick="previousCourseUnit()">← Previous unit</button><button class="btn primary" onclick="nextCourseUnit()">Next unit →</button></div><button class="btn alt" style="margin-top:10px" onclick="completeCourseUnit()">Mark unit complete · +10 XP</button></div>
+ <div class="card" style="margin-top:14px"><h3>Study tip</h3><p class="muted">Listen first, say the Korean phrase aloud, read the meaning, then answer the quick check. Repeating little and often helps you remember.</p></div>
+</section>
+
 <section id="hangul">
  <div class="section-title"><div><h2>Hangul Academy · Beginner · Version 3.3</h2><div class="muted">Learn the Korean alphabet in small, friendly steps.</div></div><span>🌱</span></div>
  <div class="card"><div class="row between"><b>Your Hangul pathway</b><span class="pill" style="background:#f1edff;color:#6547cf;border-color:#e5defb">5 lessons</span></div><div class="progress" style="margin:10px 0"><span id="hangulPathBar" style="width:0%"></span></div><div class="tiny-note" id="hangulPathLabel">Start with consonants, then vowels, then build syllables.</div></div>
@@ -141,7 +156,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
  <div class="section-title"><div><h2>Your progress</h2><div class="muted">Your progress is saved on this device.</div></div></div>
  <div class="card"><div class="row between"><b>Current level</b><b id="levelDetail">Beginner</b></div><div class="progress" style="margin:12px 0"><span id="levelBar"></span></div><p class="muted" id="xpNext">Earn XP by completing learning activities.</p><hr style="border:0;border-top:1px solid #eeeaf8;margin:18px 0"><div class="row between"><span>Activities completed</span><b id="activities">0</b></div><div class="row between"><span>Flashcards reviewed</span><b id="reviewed">0</b></div><div class="row between"><span>Daily challenges</span><b id="challenges">0</b></div><button class="btn" style="margin-top:16px" onclick="resetProgress()">Reset progress</button></div>
 </section>
-<footer>Korean Academy · Version 3.3 learning prototype · Keep practising a little every day 🌷</footer>
+<footer>Korean Academy · Version 4.0 guided Korean course · Keep practising a little every day 🌷</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -244,7 +259,27 @@ function showWritingHistory(){let history={};try{history=JSON.parse(localStorage
 
 const writingCanvas=$('writingCanvas');if(writingCanvas){writingCanvas.addEventListener('pointerdown',startWriting);writingCanvas.addEventListener('pointermove',moveWriting);writingCanvas.addEventListener('pointerup',stopWriting);writingCanvas.addEventListener('pointercancel',stopWriting);window.addEventListener('resize',()=>{if(document.getElementById('writingLesson').classList.contains('active'))setupWritingCanvas()})}
 const writingTab=document.querySelector('[data-hlesson="writingLesson"]');if(writingTab)writingTab.addEventListener('click',()=>setTimeout(setupWritingCanvas,30));$('writingCharacter').addEventListener('change',()=>{clearWritingCanvas();drawWritingGuide()});
-fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();showWritingHistory();
+fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();showWritingHistory();renderCourseUnits();selectCourseUnit(0);
+
+const courseUnits=[
+ {title:'Greetings',icon:'👋',intro:'Say hello, goodbye and thank you politely.',ko:'안녕하세요',roman:'annyeonghaseyo',meaning:'Hello',tip:'안녕하세요 is a polite greeting. 감사합니다 means “thank you”.',question:'What does 감사합니다 mean?',options:['Thank you','Goodbye','Water','Friend'],answer:'Thank you'},
+ {title:'Introducing yourself',icon:'🙋',intro:'Share your name and meet someone new.',ko:'제 이름은 민지예요.',roman:'je ireumeun Minji-yeyo',meaning:'My name is Minji.',tip:'제 이름은 means “my name is”. You can replace 민지 with your own name.',question:'Which phrase means “My name is…”?',options:['제 이름은','안녕히 가세요','물 주세요','어디예요'],answer:'제 이름은'},
+ {title:'Numbers & counting',icon:'🔢',intro:'Meet a few everyday Korean number words.',ko:'하나, 둘, 셋',roman:'hana, dul, set',meaning:'One, two, three (native Korean numbers)',tip:'Korean has native Korean and Sino-Korean number systems. This lesson introduces the native forms 하나, 둘, 셋.',question:'Which word means “two” in this set?',options:['하나','둘','셋','넷'],answer:'둘'},
+ {title:'Food & ordering',icon:'🍜',intro:'Use a simple phrase when asking for something.',ko:'물 주세요.',roman:'mul juseyo',meaning:'Water, please.',tip:'주세요 is a useful polite expression meaning “please give me”.',question:'What does 물 mean?',options:['Water','Rice','Tea','Bread'],answer:'Water'},
+ {title:'Places & directions',icon:'🗺️',intro:'Ask where something is.',ko:'화장실이 어디예요?',roman:'hwajangsiri eodiyeyo',meaning:'Where is the bathroom?',tip:'어디예요? means “Where is it?” and is useful for asking about places.',question:'Which word means “where”?',options:['어디','이름','친구','오늘'],answer:'어디'},
+ {title:'Daily life',icon:'☀️',intro:'Talk about studying Korean and everyday routines.',ko:'한국어를 공부해요.',roman:'hangugeoreul gongbuhaeyo',meaning:'I study Korean.',tip:'In this sentence, the verb 공부해요 (study) comes at the end. Korean commonly uses subject–object–verb order.',question:'Which part means “study/do study”?',options:['한국어를','공부해요','저는','안녕하세요'],answer:'공부해요'}
+];
+let currentCourseUnit=0;
+let courseDone=JSON.parse(localStorage.getItem('ka-course-done')||'[false,false,false,false,false,false]');
+if(!Array.isArray(courseDone))courseDone=[false,false,false,false,false,false];
+while(courseDone.length<courseUnits.length)courseDone.push(false);
+function renderCourseUnits(){const holder=$('courseUnits');if(!holder)return;holder.innerHTML=courseUnits.map((u,i)=>`<button class="course-unit ${i===currentCourseUnit?'active ':''}${courseDone[i]?'done':''}" onclick="selectCourseUnit(${i})"><span>${u.icon}</span><b>Unit ${i+1}: ${u.title}</b><small>${courseDone[i]?'Completed':'Beginner lesson'}</small></button>`).join('');const n=courseDone.filter(Boolean).length;$('courseProgressLabel').textContent=n+' of '+courseUnits.length+' units';$('courseProgressBar').style.width=(n/courseUnits.length*100)+'%'}
+function selectCourseUnit(i){currentCourseUnit=Math.max(0,Math.min(courseUnits.length-1,i));const u=courseUnits[currentCourseUnit];$('courseLessonTitle').textContent='Unit '+(currentCourseUnit+1)+' · '+u.title;$('courseLessonIntro').textContent=u.intro;$('courseKorean').textContent=u.ko;$('courseRoman').textContent=u.roman;$('courseMeaning').textContent=u.meaning;$('courseTip').textContent=u.tip;$('courseQuestion').textContent=u.question;$('courseOptions').innerHTML=u.options.map(o=>`<button onclick="answerCourse('${o.replace(/'/g,"\'")}')">${o}</button>`).join('');$('courseFeedback').textContent='Choose an answer to check your understanding.';renderCourseUnits()}
+function answerCourse(answer){const u=courseUnits[currentCourseUnit];if(answer===u.answer){$('courseFeedback').textContent='Correct! You understood this lesson. Well done!';$('courseOptions').querySelectorAll('button').forEach(b=>b.disabled=true)}else{$('courseFeedback').textContent='Not quite. Try again, and look back at the Korean phrase and meaning.'}}
+function completeCourseUnit(){if(!courseDone[currentCourseUnit]){courseDone[currentCourseUnit]=true;localStorage.setItem('ka-course-done',JSON.stringify(courseDone));data.xp+=10;data.activities++;save();renderCourseUnits();$('courseFeedback').textContent='Unit completed! +10 XP. You can revisit it whenever you like.'}else $('courseFeedback').textContent='This unit is already marked complete. You can practise it again.'}
+function previousCourseUnit(){selectCourseUnit((currentCourseUnit+courseUnits.length-1)%courseUnits.length)}
+function nextCourseUnit(){selectCourseUnit((currentCourseUnit+1)%courseUnits.length)}
+
 const cards=[['안녕하세요','Hello'],['감사합니다','Thank you'],['네','Yes'],['아니요','No'],['물','Water'],['친구','Friend'],['사랑','Love'],['학교','School'],['노래','Song'],['춤','Dance'],['가수','Singer'],['무대','Stage']];
 let ci=0,flipped=false;
 function drawCard(){$('frontWord').textContent=flipped?cards[ci][1]:cards[ci][0];$('backWord').textContent=flipped?cards[ci][0]:'Tap to reveal the meaning';$('cardCount').textContent=(ci+1)+' / '+cards.length}
