@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7657e8"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Korean Academy</title>
+<style>
+:root{--ink:#24213a;--muted:#77748b;--purple:#7657e8;--pink:#ff7da8;--blue:#68b7ed;--yellow:#ffd66b;--green:#76cfaa;--paper:#fbfaff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#7657e8,#a77be9 55%,#ff8bb0);color:white;padding:24px max(20px,calc((100vw - 1050px)/2));border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:1.2rem}.pill{background:#ffffff30;border:1px solid #ffffff55;padding:7px 12px;border-radius:99px;font-size:.82rem}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:26px 0 10px}header p{max-width:580px;color:#f4edff;margin:0}
+main{max-width:1050px;margin:22px auto;padding:0 18px 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-2px}
+.stat,.card{background:white;border:1px solid #eeeaf8;border-radius:19px;padding:16px;box-shadow:0 5px 18px #31215a0a}.stat b{display:block;font-size:1.4rem}.stat span,.muted{color:var(--muted);font-size:.86rem}
+nav{display:flex;gap:8px;overflow:auto;padding:18px 0 12px;position:sticky;top:0;background:var(--paper);z-index:5}
+nav button,.btn{border:0;border-radius:13px;padding:11px 14px;font-weight:700;background:#eee9ff;color:#5e45c4;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:var(--purple);color:white}.btn.alt{background:#fff0f5;color:#b74770}.btn:disabled{opacity:.45;cursor:not-allowed}
+section{display:none}section.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 0}
+h2{margin:0;font-size:1.45rem}h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feature{min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.emoji{font-size:1.8rem}.feature p{color:var(--muted);margin:4px 0 0;font-size:.9rem}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.hangul{font-size:clamp(2.5rem,10vw,4rem);font-weight:850;letter-spacing:.03em;color:var(--purple);text-align:center;margin:12px 0}
+.bigword{text-align:center;font-size:2rem;font-weight:800;color:var(--purple);margin:8px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #e5e0f1;border-radius:12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:90px} .progress{height:10px;border-radius:99px;background:#eeeaf7;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0}
+.lettergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.letter{padding:12px 4px;border:1px solid #eee8fa;border-radius:13px;background:#faf8ff;text-align:center;font-size:1.5rem;font-weight:800;color:#674acb;cursor:pointer}.letter small{display:block;font-size:.65rem;color:var(--muted);font-weight:500}
+.flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;background:linear-gradient(145deg,#fff,#f4efff)}
+.flash .hint{color:var(--muted);font-size:.85rem}.feedback{font-weight:700;margin-top:10px}
+.lesson{padding:13px;border-radius:14px;background:#f8f5ff;margin:9px 0}.lesson a{color:#6547cf;font-weight:700}
+.hangul-tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}.hangul-tabs button{border:0;border-radius:12px;padding:10px 13px;background:#eee9ff;color:#5e45c4;font-weight:750;white-space:nowrap}.hangul-tabs button.active{background:var(--purple);color:#fff}.hangul-panel{display:none}.hangul-panel.active{display:block}.letter:focus,.btn:focus{outline:3px solid #ffd66b;outline-offset:2px}.builder-preview{font-size:3.6rem;text-align:center;color:var(--purple);font-weight:850;padding:12px}.quiz-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quiz-options button{font-size:1.6rem;padding:14px 4px;border:1px solid #eee8fa;border-radius:13px;background:#faf8ff;color:#674acb;font-weight:800}.tiny-note{font-size:.82rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lettergrid{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:520px){.stats{gap:7px}.stat{padding:12px}.stat b{font-size:1.15rem}.grid{grid-template-columns:1fr}.lettergrid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">🌸 Korean Academy</div><div class="pill">Your Korean journey</div></div>
+<h1>안녕하세요!<br>Let's learn Korean.</h1><p>Small steps, real progress. Learn Hangul, build vocabulary, listen, speak and enjoy Korean culture.</p></header>
+<main>
+<div class="stats">
+ <div class="stat"><b id="xp">0 XP</b><span>Learning points</span></div>
+ <div class="stat"><b id="streak">0 days</b><span>Study streak</span></div>
+ <div class="stat"><b id="level">Beginner</b><span>Your level</span></div>
+</div>
+<nav>
+<button class="active" data-tab="home">🏠 Home</button><button data-tab="hangul">🔤 Hangul</button><button data-tab="cards">🗂 Flashcards</button><button data-tab="speak">🎤 Speaking</button><button data-tab="grammar">🧩 Grammar</button><button data-tab="culture">🎬 Culture & videos</button><button data-tab="progress">📈 Progress</button>
+</nav>
+<section id="home" class="active">
+ <div class="section-title"><div><h2>Your learning dashboard</h2><div class="muted">A little Korean every day adds up.</div></div><span>✨</span></div>
+ <div class="grid">
+  <div class="card feature"><div class="emoji">🔤</div><div><h3>Hangul classroom</h3><p>Meet the letters, build syllables and practise reading.</p></div><button class="btn" onclick="showTab('hangul')">Start learning</button></div>
+  <div class="card feature"><div class="emoji">🗂️</div><div><h3>Vocabulary cards</h3><p>Learn useful words and test your memory.</p></div><button class="btn" onclick="showTab('cards')">Review cards</button></div>
+  <div class="card feature"><div class="emoji">🎤</div><div><h3>Speaking studio</h3><p>Listen to Korean and try speaking it aloud.</p></div><button class="btn" onclick="showTab('speak')">Practise speaking</button></div>
+  <div class="card feature"><div class="emoji">🎭</div><div><h3>K-drama conversations</h3><p>Try polite everyday expressions and mini dialogues.</p></div><button class="btn" onclick="showTab('speak')">Try a dialogue</button></div>
+  <div class="card feature"><div class="emoji">🎵</div><div><h3>K-pop vocabulary</h3><p>Explore music-related Korean words.</p></div><button class="btn" onclick="showTab('cards')">Learn words</button></div>
+  <div class="card feature"><div class="emoji">🏆</div><div><h3>Daily challenge</h3><p>Complete a quick task and earn 10 XP.</p></div><button class="btn alt" onclick="dailyChallenge()">Take challenge</button></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row between"><b>Today's learning goal</b><b id="goalLabel">0 / 3 activities</b></div><div class="progress" style="margin:10px 0"><span id="goalBar"></span></div><div class="muted">Try one Hangul activity, one flashcard round and one speaking exercise.</div></div>
+</section>
+<section id="hangul">
+ <div class="section-title"><div><h2>Hangul Academy · Beginner · Version 3.2</h2><div class="muted">Learn the Korean alphabet in small, friendly steps.</div></div><span>🌱</span></div>
+ <div class="card"><div class="row between"><b>Your Hangul pathway</b><span class="pill" style="background:#f1edff;color:#6547cf;border-color:#e5defb">5 lessons</span></div><div class="progress" style="margin:10px 0"><span id="hangulPathBar" style="width:0%"></span></div><div class="tiny-note" id="hangulPathLabel">Start with consonants, then vowels, then build syllables.</div></div>
+ <div class="hangul-tabs" role="tablist"><button class="active" data-hlesson="consonantLesson">1 · Consonants</button><button data-hlesson="vowelLesson">2 · Vowels</button><button data-hlesson="blockLesson">3 · Syllable blocks</button><button data-hlesson="readingLesson">4 · Reading</button><button data-hlesson="writingLesson">5 · Writing</button><button data-hlesson="quizLesson">⭐ Quick quiz</button></div>
+ <div id="consonantLesson" class="hangul-panel active">
+  <div class="card"><h3>Lesson 1: Basic consonants</h3><p class="muted">Tap any letter to hear it. The English hints are only rough guides; Korean sounds do not match English letters exactly.</p><div class="lettergrid" id="consonants"></div><div class="lesson"><b>Remember</b><p>Start by recognising the shape and listening to the sound. You do not need to memorise everything at once.</p></div><button class="btn primary" onclick="finishHangulLesson(0)">I practised consonants · +5 XP</button></div>
+ </div>
+ <div id="vowelLesson" class="hangul-panel">
+  <div class="card"><h3>Lesson 2: Basic vowels</h3><p class="muted">Tap a vowel to hear it. Try noticing the difference between the vowel shapes.</p><div class="lettergrid" id="vowels"></div><div class="lesson"><b>Helpful tip</b><p>ㅏ and ㅓ are different vowels. Listen to them separately and practise recognising each symbol.</p></div><button class="btn primary" onclick="finishHangulLesson(1)">I practised vowels · +5 XP</button></div>
+ </div>
+ <div id="blockLesson" class="hangul-panel">
+  <div class="card"><h3>Lesson 3: Build a syllable</h3><p class="muted">Korean letters join together into square-shaped syllable blocks. Choose one consonant and one vowel.</p>
+   <div class="grid"><div><label for="buildConsonant" class="muted">Choose a consonant</label><select id="buildConsonant" onchange="updateBuilder()"></select></div><div><label for="buildVowel" class="muted">Choose a vowel</label><select id="buildVowel" onchange="updateBuilder()"></select></div></div>
+   <div class="builder-preview" id="builderPreview">가</div><p class="tiny-note" id="builderExplain">ㄱ + ㅏ = 가</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="speak($('builderPreview').textContent,'ko-KR')">🔊 Hear syllable</button><button class="btn" onclick="randomBuilder()">🎲 Random syllable</button></div>
+   <div class="lesson"><b>Try reading</b><p style="font-size:1.5rem;font-weight:800;letter-spacing:.18em">가　나　다　라　마</p><button class="btn" onclick="speak('가 나 다 라 마','ko-KR')">🔊 Listen</button></div><button class="btn primary" onclick="finishHangulLesson(2)">I practised syllable blocks · +5 XP</button>
+  </div>
+ </div>
+ <div id="readingLesson" class="hangul-panel">
+  <div class="card"><h3>Lesson 4: Read your first syllables</h3><p class="muted">Look at each syllable, listen to it, then practise saying it aloud. These are simple consonant + vowel combinations.</p>
+   <div class="grid">
+    <div class="lesson" style="text-align:center"><div class="hangul">가</div><b>ㄱ + ㅏ</b><p class="muted">ga · approximate guide</p><button class="btn" onclick="speak('가','ko-KR')">🔊 Listen</button></div>
+    <div class="lesson" style="text-align:center"><div class="hangul">나</div><b>ㄴ + ㅏ</b><p class="muted">na · approximate guide</p><button class="btn" onclick="speak('나','ko-KR')">🔊 Listen</button></div>
+    <div class="lesson" style="text-align:center"><div class="hangul">다</div><b>ㄷ + ㅏ</b><p class="muted">da · approximate guide</p><button class="btn" onclick="speak('다','ko-KR')">🔊 Listen</button></div>
+    <div class="lesson" style="text-align:center"><div class="hangul">라</div><b>ㄹ + ㅏ</b><p class="muted">ra · approximate guide</p><button class="btn" onclick="speak('라','ko-KR')">🔊 Listen</button></div>
+    <div class="lesson" style="text-align:center"><div class="hangul">마</div><b>ㅁ + ㅏ</b><p class="muted">ma · approximate guide</p><button class="btn" onclick="speak('마','ko-KR')">🔊 Listen</button></div>
+   </div>
+   <div class="lesson"><b>Reading check</b><p id="readingPrompt">Which syllable matches the sound guide “na”?</p><div class="quiz-options" id="readingOptions"></div><div class="feedback" id="readingFeedback" aria-live="polite">Choose the matching syllable.</div><button class="btn" style="margin-top:10px" onclick="newReadingQuestion()">Next reading question →</button></div>
+   <button class="btn primary" onclick="finishHangulLesson(3)">I practised reading · +5 XP</button>
+  </div>
+ </div>
+ <div id="writingLesson" class="hangul-panel">
+  <div class="card"><h3>Lesson 5: Hangul writing practice</h3>
+   <p class="muted">Watch the animated stroke guide, then write the character with your finger or Apple Pencil. Smart Check gives an approximate shape score and helpful feedback; it is practice feedback, not a formal handwriting grade.</p>
+   <label for="writingCharacter" class="muted">Choose what to practise</label>
+   <select id="writingCharacter" onchange="drawWritingGuide()">
+    <option>ㄱ</option><option>ㄴ</option><option>ㄷ</option><option>ㄹ</option><option>ㅁ</option><option>ㅂ</option><option>ㅅ</option><option>ㅇ</option><option>ㅈ</option><option>ㅊ</option><option>ㅋ</option><option>ㅌ</option><option>ㅍ</option><option>ㅎ</option><option>ㅏ</option><option>ㅓ</option><option>ㅗ</option><option>ㅜ</option><option>ㅡ</option><option>ㅣ</option><option>가</option><option>나</option><option>다</option><option>라</option><option>마</option>
+   </select>
+   <div class="lesson" style="margin-top:12px"><div class="row between"><b>✍️ Stroke-by-stroke guide</b><span class="tiny-note" id="strokeCounter">Stroke 1</span></div><canvas id="writingCanvas" aria-label="Hangul tracing and writing area" style="display:block;width:100%;height:260px;background:#fff;border:2px dashed #d9cff8;border-radius:14px;touch-action:none"></canvas><div class="row" style="margin-top:10px"><button class="btn primary" onclick="playStrokeGuide()" id="playStrokeBtn">▶ Play stroke guide</button><button class="btn" onclick="nextStrokeGuide()">Next stroke →</button></div></div>
+   <div class="row"><button class="btn" onclick="clearWritingCanvas()">Clear and try again</button><button class="btn" onclick="toggleWritingGuide()" id="guideToggle">Hide guide</button><button class="btn alt" onclick="checkWriting()">⭐ Smart Check</button></div>
+   <div class="lesson" aria-live="polite"><b id="writingScoreTitle">Your writing score will appear here</b><div class="progress" style="margin:9px 0"><span id="writingScoreBar" style="width:0%"></span></div><div class="feedback" id="writingFeedback">Write the character, then tap Smart Check.</div><div class="tiny-note" id="writingBreakdown" style="margin-top:9px">Stroke order and individual stroke feedback will appear here after Smart Check.</div></div>
+   <div class="lesson"><b>📚 Letters to practise again</b><p class="tiny-note" id="writingWeakLetters">Your practice history will appear here after your first check.</p></div>
+   <p class="tiny-note" id="writingTip">Tip: follow the moving purple stroke. Korean letters are usually written from top to bottom and left to right.</p>
+   <button class="btn primary" onclick="finishHangulLesson(4)">I practised writing · +5 XP</button>
+  </div>
+ </div>
+ <div id="quizLesson" class="hangul-panel">
+  <div class="card"><h3>Quick recognition quiz</h3><p class="muted">Choose the letter that matches the sound hint.</p><div class="bigword" id="hangulQuestion">Find: n</div><div class="quiz-options" id="hangulOptions"></div><div class="feedback" id="hangulQuizFeedback" aria-live="polite">Ready when you are!</div><div class="row between" style="margin-top:12px"><span class="tiny-note" id="hangulQuizScore">0 correct</span><button class="btn primary" onclick="newHangulQuestion()">Next question →</button></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><b>Learning reminder</b><p class="muted">Romanised hints are approximate. Listening to Korean audio and learning the Hangul shapes will help more than relying on English spellings.</p></div>
+</section>
+<section id="cards">
+ <div class="section-title"><div><h2>Vocabulary flashcards</h2><div class="muted">Tap the card to reveal the meaning.</div></div><span id="cardCount" class="muted"></span></div>
+ <div class="card flash" id="flashcard" onclick="flipCard()"><div class="hint">KOREAN WORD · TAP TO FLIP</div><div class="bigword" id="frontWord">안녕하세요</div><div class="hint" id="backWord">Hello</div></div>
+ <div class="row between" style="margin-top:12px"><button class="btn" onclick="prevCard()">← Previous</button><button class="btn primary" onclick="nextCard()">I know this ✓</button></div>
+ <div class="card" style="margin-top:14px"><h3>Topic deck: K-pop</h3><p class="muted">Useful words connected with music and performances.</p><div id="popWords"></div></div>
+</section>
+<section id="speak">
+ <div class="section-title"><div><h2>Speaking studio</h2><div class="muted">Listen, repeat and practise everyday phrases.</div></div></div>
+ <div class="card"><div class="muted">TODAY'S PHRASE</div><div class="hangul">안녕하세요</div><div style="text-align:center">Hello · Polite greeting</div><div class="row" style="justify-content:center;margin:14px 0"><button class="btn primary" onclick="speak('안녕하세요','ko-KR')">🔊 Listen</button><button class="btn alt" onclick="startRecognition()">🎙 Try saying it</button></div><div id="speechResult" class="feedback" aria-live="polite">Your speech practice result will appear here if your browser supports speech recognition.</div></div>
+ <div class="card" style="margin-top:14px"><h3>Mini conversation</h3><div class="lesson"><b>A:</b> 안녕하세요!<br><span class="muted">Hello!</span></div><div class="lesson"><b>B:</b> 안녕하세요. 만나서 반가워요.<br><span class="muted">Hello. Nice to meet you.</span></div><button class="btn" onclick="speak('안녕하세요. 만나서 반가워요.','ko-KR')">🔊 Hear the dialogue</button></div>
+ <div class="card" style="margin-top:14px"><h3>Conversation tutor</h3><p class="muted">Choose a reply to continue a beginner conversation.</p><p><b>안녕하세요! 이름이 뭐예요?</b><br><span class="muted">Hello! What's your name?</span></p><input id="nameAnswer" placeholder="Type your name in Korean or English"><button class="btn primary" style="margin-top:8px" onclick="replyTutor()">Send reply</button><div id="tutorReply" class="feedback"></div></div>
+</section>
+<section id="grammar">
+ <div class="section-title"><div><h2>Grammar games</h2><div class="muted">Build a sentence one piece at a time.</div></div></div>
+ <div class="card"><h3>Choose the polite ending</h3><p>안녕하___</p><div class="row"><button class="btn" onclick="grammarAnswer('세요')">세요</button><button class="btn" onclick="grammarAnswer('니다')">니다</button><button class="btn" onclick="grammarAnswer('고')">고</button></div><div id="grammarFeedback" class="feedback"></div></div>
+ <div class="card" style="margin-top:14px"><h3>Word order tip</h3><p>Korean commonly places the verb at the end of a sentence.</p><p><b>저는 한국어를 공부해요.</b><br><span class="muted">I study Korean.</span></p><button class="btn" onclick="speak('저는 한국어를 공부해요.','ko-KR')">🔊 Listen</button></div>
+</section>
+<section id="culture">
+ <div class="section-title"><div><h2>Korean culture & video classroom</h2><div class="muted">Explore language in everyday life.</div></div></div>
+ <div class="grid">
+  <div class="card"><div class="emoji">🙇</div><h3>Greetings & manners</h3><p class="muted">Learn why polite speech and greetings matter.</p></div>
+  <div class="card"><div class="emoji">🍚</div><h3>Food culture</h3><p class="muted">Discover common dishes and table customs.</p></div>
+  <div class="card"><div class="emoji">🎤</div><h3>K-pop language</h3><p class="muted">Understand words used around music and fandom.</p></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Free video lessons</h3>
+  <div class="lesson"><b>GO! Billy Korean – Learn Hangul</b><p class="muted">Beginner-friendly explanations of the Korean writing system.</p><a href="https://www.youtube.com/@GoBillyKorean" target="_blank" rel="noopener">Open video lessons ↗</a></div>
+  <div class="lesson"><b>Talk To Me In Korean</b><p class="muted">Listening and beginner Korean lesson videos.</p><a href="https://www.youtube.com/@talktomeinkorean" target="_blank" rel="noopener">Open video lessons ↗</a></div>
+  <div class="lesson"><b>Learn Korean with KoreanClass101</b><p class="muted">Vocabulary, listening and conversation videos.</p><a href="https://www.youtube.com/@KoreanClass101" target="_blank" rel="noopener">Open video lessons ↗</a></div>
+ </div>
+</section>
+<section id="progress">
+ <div class="section-title"><div><h2>Your progress</h2><div class="muted">Your progress is saved on this device.</div></div></div>
+ <div class="card"><div class="row between"><b>Current level</b><b id="levelDetail">Beginner</b></div><div class="progress" style="margin:12px 0"><span id="levelBar"></span></div><p class="muted" id="xpNext">Earn XP by completing learning activities.</p><hr style="border:0;border-top:1px solid #eeeaf8;margin:18px 0"><div class="row between"><span>Activities completed</span><b id="activities">0</b></div><div class="row between"><span>Flashcards reviewed</span><b id="reviewed">0</b></div><div class="row between"><span>Daily challenges</span><b id="challenges">0</b></div><button class="btn" style="margin-top:16px" onclick="resetProgress()">Reset progress</button></div>
+</section>
+<footer>Korean Academy · Version 3.1 learning prototype · Keep practising a little every day 🌷</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('ka-progress')||'{"xp":0,"activities":0,"reviewed":0,"challenges":0,"streak":0,"lastDay":""}');
+function save(){localStorage.setItem('ka-progress',JSON.stringify(data));renderStats()}
+function renderStats(){let level=data.xp>=200?'Level 3 · Explorer':data.xp>=75?'Level 2 · Builder':'Level 1 · Beginner';$('xp').textContent=data.xp+' XP';$('streak').textContent=data.streak+' days';$('level').textContent=level;$('levelDetail').textContent=level;$('activities').textContent=data.activities;$('reviewed').textContent=data.reviewed;$('challenges').textContent=data.challenges;let pct=Math.min(100,(data.xp%75)/75*100);$('levelBar').style.width=pct+'%';$('xpNext').textContent=data.xp>=200?'Amazing progress! Keep exploring.':(75-data.xp%75)+' XP until your next level.';$('goalLabel').textContent=Math.min(3,data.activities)+' / 3 activities';$('goalBar').style.width=Math.min(100,data.activities/3*100)+'%'}
+function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function speak(text,lang){if(!('speechSynthesis'in window)){alert('Speech playback is not supported in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang||'ko-KR';u.rate=.82;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}
+const cons=[['ㄱ','g/k'],['ㄴ','n'],['ㄷ','d/t'],['ㄹ','r/l'],['ㅁ','m'],['ㅂ','b/p'],['ㅅ','s'],['ㅇ','silent/ng'],['ㅈ','j'],['ㅊ','ch'],['ㅋ','k'],['ㅌ','t'],['ㅍ','p'],['ㅎ','h']];
+const vows=[['ㅏ','a'],['ㅑ','ya'],['ㅓ','eo'],['ㅕ','yeo'],['ㅗ','o'],['ㅛ','yo'],['ㅜ','u'],['ㅠ','yu'],['ㅡ','eu'],['ㅣ','i']];
+function makeLetters(id,arr){$(id).innerHTML=arr.map(([l,s])=>`<button class="letter" onclick="speak('${l}','ko-KR')">${l}<small>${s}</small></button>`).join('')}
+makeLetters('consonants',cons);makeLetters('vowels',vows);
+const hLessonButtons=document.querySelectorAll('[data-hlesson]');
+hLessonButtons.forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.hangul-panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.hlesson));hLessonButtons.forEach(x=>x.classList.toggle('active',x===b))}));
+let hangulDone=JSON.parse(localStorage.getItem('ka-hangul-done')||'[false,false,false,false,false]');
+if(hangulDone.length<5)hangulDone=[...hangulDone,...Array(5-hangulDone.length).fill(false)];
+function updateHangulPath(){let n=hangulDone.filter(Boolean).length;$('hangulPathBar').style.width=(n/5*100)+'%';$('hangulPathLabel').textContent=n===5?'All five beginner lessons practised — excellent work!':n+' of 5 lessons practised. Keep going at your own pace.'}
+function finishHangulLesson(i){if(!hangulDone[i]){hangulDone[i]=true;localStorage.setItem('ka-hangul-done',JSON.stringify(hangulDone));data.xp+=5;data.activities++;save();updateHangulPath();alert('Lesson practice saved! +5 XP')}else{alert('You have already completed this practice. You can repeat it any time!')}}
+function fillBuilder(){ $('buildConsonant').innerHTML=cons.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('');$('buildVowel').innerHTML=vows.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('');updateBuilder() }
+function updateBuilder(){if(!$('buildConsonant'))return;let c=$('buildConsonant').value||'ㄱ',v=$('buildVowel').value||'ㅏ';let initialIndex=[0,2,3,5,6,7,9,11,12,14,15,17,18,20][cons.findIndex(x=>x[0]===c)];let syllable=String.fromCharCode(0xAC00+(initialIndex*21+vows.findIndex(x=>x[0]===v))*28);$('builderPreview').textContent=syllable;$('builderExplain').textContent=c+' + '+v+' = '+syllable}
+function randomBuilder(){$('buildConsonant').selectedIndex=Math.floor(Math.random()*cons.length);$('buildVowel').selectedIndex=Math.floor(Math.random()*vows.length);updateBuilder()}
+let hqAnswer='',hqScore=0;function newHangulQuestion(){let pool=[...cons,...vows],q=pool[Math.floor(Math.random()*pool.length)];hqAnswer=q[0];$('hangulQuestion').textContent='Find the letter: '+q[1];let opts=[q];while(opts.length<4){let x=pool[Math.floor(Math.random()*pool.length)];if(!opts.some(y=>y[0]===x[0]))opts.push(x)}opts.sort(()=>Math.random()-.5);$('hangulOptions').innerHTML=opts.map(x=>`<button onclick="answerHangul('${x[0]}')">${x[0]}</button>`).join('');$('hangulQuizFeedback').textContent='Choose one answer.'}
+function answerHangul(letter){if(letter===hqAnswer){$('hangulQuizFeedback').textContent='Correct! Great recognition. +2 XP';hqScore++;data.xp+=2;data.activities++;save()}else{$('hangulQuizFeedback').textContent='Good try! The correct letter was '+hqAnswer+'. Listen and try another.'} $('hangulQuizScore').textContent=hqScore+' correct';document.querySelectorAll('#hangulOptions button').forEach(b=>b.disabled=true)}
+const readingItems=[['가','ga'],['나','na'],['다','da'],['라','ra'],['마','ma']];let readingAnswer='';function newReadingQuestion(){let q=readingItems[Math.floor(Math.random()*readingItems.length)];readingAnswer=q[0];$('readingPrompt').textContent='Which syllable matches the sound guide “'+q[1]+'”?';let opts=[q[0]];while(opts.length<4){let x=readingItems[Math.floor(Math.random()*readingItems.length)][0];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$('readingOptions').innerHTML=opts.map(x=>`<button onclick="answerReading('${x}')">${x}</button>`).join('');$('readingFeedback').textContent='Choose the matching syllable.'}function answerReading(x){if(x===readingAnswer){$('readingFeedback').textContent='Correct! Great reading. You matched '+x+'.';}else{$('readingFeedback').textContent='Good try! The correct syllable is '+readingAnswer+'. Listen and try again.'}document.querySelectorAll('#readingOptions button').forEach(b=>b.disabled=true)}
+// Smart Hangul writing: animated stroke templates plus approximate canvas-shape feedback.
+let writingGuideVisible=true,writingCtx=null,writingDrawing=false,writingLast=null,writingUserStrokes=[],writingCurrentStroke=[],writingAnim=null,writingAnimStroke=-1;
+const writingTemplates={
+'ㄱ':[[[.28,.32],[.72,.32],[.72,.72]]], 'ㄴ':[[[.30,.28],[.30,.72],[.72,.72]]],
+'ㄷ':[[[.28,.30],[.72,.30],[.72,.70],[.28,.70],[.28,.30]]],
+'ㄹ':[[[.28,.28],[.72,.28],[.72,.48],[.36,.48],[.36,.68],[.72,.68]]],
+'ㅁ':[[[.30,.30],[.70,.30],[.70,.70],[.30,.70],[.30,.30]]],
+'ㅂ':[[[.30,.28],[.30,.72]],[[.70,.28],[.70,.72]],[[.30,.50],[.70,.50]]],
+'ㅅ':[[[.28,.68],[.50,.28],[.72,.68]]], 'ㅇ':[[[.50,.24],[.67,.30],[.75,.48],[.68,.68],[.50,.76],[.32,.68],[.25,.48],[.33,.30],[.50,.24]]],
+'ㅈ':[[[.28,.32],[.72,.32]],[[.28,.68],[.50,.40],[.72,.68]]],
+'ㅊ':[[[.38,.20],[.62,.20]],[[.28,.38],[.72,.38]],[[.28,.72],[.50,.46],[.72,.72]]],
+'ㅋ':[[[.28,.30],[.72,.30],[.72,.72]],[[.28,.50],[.72,.50]]],
+'ㅌ':[[[.28,.28],[.72,.28]],[[.28,.48],[.72,.48]],[[.28,.28],[.28,.72],[.72,.72]]],
+'ㅍ':[[[.28,.30],[.72,.30]],[[.28,.70],[.72,.70]],[[.38,.30],[.38,.70]],[[.62,.30],[.62,.70]]],
+'ㅎ':[[[.38,.25],[.62,.25]],[[.28,.43],[.72,.43]],[[.50,.52],[.68,.58],[.72,.72],[.50,.78],[.28,.72],[.32,.58],[.50,.52]]],
+'ㅏ':[[[.38,.22],[.38,.78]],[[.38,.50],[.72,.50]]], 'ㅓ':[[[.62,.22],[.62,.78]],[[.28,.50],[.62,.50]]],
+'ㅗ':[[[.50,.28],[.50,.62]],[[.24,.62],[.76,.62]]], 'ㅜ':[[[.24,.38],[.76,.38]],[[.50,.38],[.50,.74]]],
+'ㅡ':[[[.20,.50],[.80,.50]]], 'ㅣ':[[[.50,.20],[.50,.80]]]
+};
+function templateFor(ch){if(writingTemplates[ch])return writingTemplates[ch];const pair={가:['ㄱ','ㅏ'],나:['ㄴ','ㅏ'],다:['ㄷ','ㅏ'],라:['ㄹ','ㅏ'],마:['ㅁ','ㅏ']}[ch];if(!pair)return writingTemplates['ㄱ'];const a=writingTemplates[pair[0]],b=writingTemplates[pair[1]];return [...a.map(st=>st.map(([x,y])=>[.08+x*.48,.18+y*.64])),...b.map(st=>st.map(([x,y])=>[.52+x*.40,.18+y*.64]))]}
+function setupWritingCanvas(){const c=$('writingCanvas');if(!c)return;const rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,Math.round(rect.width*dpr));c.height=Math.max(1,Math.round(rect.height*dpr));writingCtx=c.getContext('2d');writingCtx.setTransform(dpr,0,0,dpr,0,0);writingCtx.lineCap='round';writingCtx.lineJoin='round';drawWritingGuide();}
+function canvasPoint(pt){const r=$('writingCanvas').getBoundingClientRect();return{x:pt[0]*r.width,y:pt[1]*r.height}}
+function drawWritingGuide(){const c=$('writingCanvas');if(!c)return;if(!writingCtx)setupWritingCanvas();const r=c.getBoundingClientRect(),ctx=writingCtx;ctx.clearRect(0,0,r.width,r.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height);const paths=templateFor($('writingCharacter').value);if(writingGuideVisible){ctx.save();ctx.strokeStyle='#e8e0fb';ctx.lineWidth=12;ctx.lineCap='round';ctx.lineJoin='round';paths.forEach(st=>{ctx.beginPath();st.forEach((pt,i)=>{let q=canvasPoint(pt);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.stroke()});ctx.restore()}writingUserStrokes.forEach(st=>drawUserStroke(st));if(writingAnimStroke>=0&&writingAnimStroke<paths.length)drawAnimatedStroke(paths[writingAnimStroke],1);$('strokeCounter').textContent='Stroke '+Math.max(1,Math.min(paths.length,writingAnimStroke+1))+' of '+paths.length;}
+function drawUserStroke(st){if(!st||st.length<1)return;const r=$('writingCanvas').getBoundingClientRect(),ctx=writingCtx;ctx.save();ctx.strokeStyle='#7657e8';ctx.fillStyle='#7657e8';ctx.lineWidth=7;ctx.beginPath();st.forEach((p,i)=>{let x=p.x*r.width,y=p.y*r.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(st.length===1){ctx.arc(st[0].x*r.width,st[0].y*r.height,3.5,0,Math.PI*2);ctx.fill()}else ctx.stroke();ctx.restore()}
+function drawAnimatedStroke(st,progress){const r=$('writingCanvas').getBoundingClientRect(),ctx=writingCtx,total=st.length-1,scaled=progress*total;ctx.save();ctx.strokeStyle='#7657e8';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();let first=canvasPoint(st[0]);ctx.moveTo(first.x,first.y);for(let i=1;i<=Math.min(total,Math.ceil(scaled));i++){let a=canvasPoint(st[i]);if(i===Math.ceil(scaled)&&scaled<i){let prev=canvasPoint(st[i-1]),f=scaled-(i-1);ctx.lineTo(prev.x+(a.x-prev.x)*f,prev.y+(a.y-prev.y)*f)}else ctx.lineTo(a.x,a.y)}ctx.stroke();let idx=Math.min(total,Math.floor(scaled)),q=canvasPoint(st[idx]);ctx.fillStyle='#ff7da8';ctx.beginPath();ctx.arc(q.x,q.y,7,0,Math.PI*2);ctx.fill();ctx.restore()}
+function playStrokeGuide(){if(writingAnim)cancelAnimationFrame(writingAnim);const paths=templateFor($('writingCharacter').value);writingAnimStroke=0;let t0=null;function frame(t){if(!t0)t0=t;const elapsed=t-t0,idx=Math.min(paths.length-1,Math.floor(elapsed/1050)),prog=Math.min(1,(elapsed%1050)/850);writingAnimStroke=idx;drawWritingGuide();drawAnimatedStroke(paths[idx],prog);if(elapsed<(paths.length*1050))writingAnim=requestAnimationFrame(frame);else{writingAnim=null;writingAnimStroke=paths.length-1;drawWritingGuide()}}writingAnim=requestAnimationFrame(frame)}
+function nextStrokeGuide(){const n=templateFor($('writingCharacter').value).length;writingAnimStroke=(writingAnimStroke+1)%n;drawWritingGuide()}
+function clearWritingCanvas(){if(writingAnim)cancelAnimationFrame(writingAnim);writingAnim=null;writingUserStrokes=[];writingCurrentStroke=[];writingAnimStroke=0;drawWritingGuide();$('writingScoreTitle').textContent='Ready for another try';$('writingScoreBar').style.width='0%';$('writingFeedback').textContent='Write the character, then tap Smart Check.'}
+function toggleWritingGuide(){writingGuideVisible=!writingGuideVisible;$('guideToggle').textContent=writingGuideVisible?'Hide guide':'Show guide';drawWritingGuide()}
+function writingPoint(e){const r=$('writingCanvas').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+function startWriting(e){e.preventDefault();if(writingAnim){cancelAnimationFrame(writingAnim);writingAnim=null}const c=$('writingCanvas');c.setPointerCapture(e.pointerId);writingDrawing=true;writingCurrentStroke=[writingPoint(e)];writingUserStrokes.push(writingCurrentStroke);drawWritingGuide()}
+function moveWriting(e){if(!writingDrawing)return;e.preventDefault();writingCurrentStroke.push(writingPoint(e));drawWritingGuide()}
+function stopWriting(){if(!writingDrawing)return;writingDrawing=false;writingCurrentStroke=[];drawWritingGuide()}
+function checkWriting(){
+ const paths=templateFor($('writingCharacter').value),r=$('writingCanvas').getBoundingClientRect(),ch=$('writingCharacter').value;
+ if(!writingUserStrokes.length||writingUserStrokes.every(st=>st.length<2)){$('writingFeedback').textContent='Try writing the character first, then tap Smart Check.';return}
+ const usable=writingUserStrokes.filter(st=>st&&st.length>=2);
+ function points(st){const out=[];for(let i=0;i<st.length;i++){const p=st[i];out.push({x:p.x*r.width,y:p.y*r.height});if(i){const a=st[i-1],d=Math.hypot((p.x-a.x)*r.width,(p.y-a.y)*r.height),steps=Math.max(1,Math.ceil(d/5));for(let j=1;j<steps;j++){const f=j/steps;out.push({x:(a.x+(p.x-a.x)*f)*r.width,y:(a.y+(p.y-a.y)*f)*r.height})}}}return out}
+ const refPaths=paths.map(st=>points(st.map(([x,y])=>({x,y}))));
+ const userPaths=usable.map(points);
+ function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+ function directedCoverage(a,b,tol){return a.length?a.filter(p=>b.some(q=>dist(p,q)<=tol)).length/a.length:0}
+ function pathLen(a){let n=0;for(let i=1;i<a.length;i++)n+=dist(a[i-1],a[i]);return n}
+ function strokeFit(a,b,tol){const cov=directedCoverage(a,b,tol),acc=directedCoverage(b,a,tol),la=pathLen(a),lb=pathLen(b),len=la&&lb?Math.min(la,lb)/Math.max(la,lb):0;const a0=a[0],a1=a[a.length-1],b0=b[0],b1=b[b.length-1];const forward=(dist(a0,b0)+dist(a1,b1))/(2*tol);const direction=Math.max(0,1-forward);return Math.max(0,Math.min(1,cov*.38+acc*.32+len*.15+direction*.15))}
+ const tolerance=Math.max(9,Math.min(r.width,r.height)*.055);
+ const n=Math.max(refPaths.length,userPaths.length),fits=[];for(let i=0;i<n;i++)fits.push(i<refPaths.length&&i<userPaths.length?strokeFit(refPaths[i],userPaths[i],tolerance):0);
+ const shape=refPaths.length?fits.slice(0,refPaths.length).reduce((a,b)=>a+b,0)/refPaths.length:0;
+ const count=Math.min(refPaths.length,userPaths.length)/Math.max(refPaths.length,userPaths.length);
+ // Compare each drawn stroke with every expected stroke to detect likely order swaps.
+ const matrix=userPaths.map(u=>refPaths.map(ref=>strokeFit(ref,u,tolerance)));
+ const assigned=matrix.map(row=>row.indexOf(Math.max(...row)));
+ let orderCorrect=0;for(let i=0;i<assigned.length;i++){if(assigned[i]===i)orderCorrect++}
+ const orderScore=assigned.length?orderCorrect/Math.max(refPaths.length,userPaths.length):0;
+ let score=Math.round(100*(shape*.68+count*.17+orderScore*.15));
+ if(usable.length!==paths.length)score=Math.min(score,Math.round(84*count+16*shape));
+ score=Math.max(0,Math.min(99,score));
+ const weakest= fits.findIndex(v=>v<.72);
+ let feedback='';
+ if(usable.length<paths.length)feedback='You drew '+usable.length+' stroke(s), but this character guide has '+paths.length+'. Add the missing stroke(s), then check again.';
+ else if(usable.length>paths.length)feedback='You drew extra strokes. Try using '+paths.length+' separate stroke(s), following the guide.';
+ else if(orderScore<.99)feedback='Check your stroke order. The guide expects stroke '+(Math.max(0,assigned.findIndex((v,i)=>v!==i)+1))+' to be different. Try the numbered guide again.';
+ else if(weakest>=0)feedback='Stroke '+(weakest+1)+' needs more practice. Compare its direction, length and position with the pale guide.';
+ else if(score>=85)feedback='Excellent! Your strokes are close to the guide and in the expected order.';
+ else feedback='Good effort. Compare the purple strokes with the pale guide and try to improve their shape and placement.';
+ $('writingScoreTitle').textContent='Your practice score: '+score+'/100';$('writingScoreBar').style.width=score+'%';$('writingFeedback').textContent=feedback;
+ const lines=paths.map((p,i)=>'Stroke '+(i+1)+': '+(i<fits.length?Math.round(fits[i]*100)+'% shape match':'missing')).join(' · ');
+ $('writingBreakdown').textContent='Stroke-by-stroke: '+lines+' | Order: '+Math.round(orderScore*100)+'%';
+ let history={};try{history=JSON.parse(localStorage.getItem('ka-writing-mastery')||'{}')}catch(e){history={}}
+ const prev=history[ch]||{tries:0,best:0,last:0};prev.tries++;prev.best=Math.max(prev.best,score);prev.last=score;history[ch]=prev;localStorage.setItem('ka-writing-mastery',JSON.stringify(history));
+ const weak=Object.entries(history).filter(([k,v])=>v.last<75).sort((a,b)=>a[1].last-b[1].last);
+ $('writingWeakLetters').textContent=weak.length?weak.map(([k,v])=>k+' (latest '+v.last+'/100; best '+v.best+'/100)').join(' · '):'No letters currently flagged for extra practice. Keep checking your writing to build your history.';
+ data.xp+=2;save()
+}
+function showWritingHistory(){let history={};try{history=JSON.parse(localStorage.getItem('ka-writing-mastery')||'{}')}catch(e){history={}}const weak=Object.entries(history).filter(([k,v])=>v.last<75).sort((a,b)=>a[1].last-b[1].last);$('writingWeakLetters').textContent=weak.length?weak.map(([k,v])=>k+' (latest '+v.last+'/100; best '+v.best+'/100)').join(' · '):'No letters currently flagged for extra practice. Keep checking your writing to build your history.'}
+
+const writingCanvas=$('writingCanvas');if(writingCanvas){writingCanvas.addEventListener('pointerdown',startWriting);writingCanvas.addEventListener('pointermove',moveWriting);writingCanvas.addEventListener('pointerup',stopWriting);writingCanvas.addEventListener('pointercancel',stopWriting);window.addEventListener('resize',()=>{if(document.getElementById('writingLesson').classList.contains('active'))setupWritingCanvas()})}
+const writingTab=document.querySelector('[data-hlesson="writingLesson"]');if(writingTab)writingTab.addEventListener('click',()=>setTimeout(setupWritingCanvas,30));$('writingCharacter').addEventListener('change',()=>{clearWritingCanvas();drawWritingGuide()});
+fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();showWritingHistory();
+const cards=[['안녕하세요','Hello'],['감사합니다','Thank you'],['네','Yes'],['아니요','No'],['물','Water'],['친구','Friend'],['사랑','Love'],['학교','School'],['노래','Song'],['춤','Dance'],['가수','Singer'],['무대','Stage']];
+let ci=0,flipped=false;
+function drawCard(){$('frontWord').textContent=flipped?cards[ci][1]:cards[ci][0];$('backWord').textContent=flipped?cards[ci][0]:'Tap to reveal the meaning';$('cardCount').textContent=(ci+1)+' / '+cards.length}
+function flipCard(){flipped=!flipped;drawCard();if(flipped)speak(cards[ci][0],'ko-KR')}
+function nextCard(){data.reviewed++;data.xp+=2;ci=(ci+1)%cards.length;flipped=false;drawCard();save()}
+function prevCard(){ci=(ci+cards.length-1)%cards.length;flipped=false;drawCard()}
+$('popWords').innerHTML=cards.slice(8).map(c=>`<div class="row between"><b>${c[0]}</b><span class="muted">${c[1]}</span><button class="btn" onclick="speak('${c[0]}','ko-KR')">🔊</button></div>`).join('');
+function completeActivity(){data.activities++;data.xp+=5;save();alert('Great work! +5 XP')}
+function dailyChallenge(){data.challenges++;data.xp+=10;data.activities++;save();alert('Daily challenge complete! Say 안녕하세요 aloud three times. +10 XP')}
+function grammarAnswer(a){$('grammarFeedback').textContent=a==='세요'?'Correct! 안녕하세요 is the polite greeting. +5 XP':'Try again. The polite greeting ends with 세요.';if(a==='세요'){data.xp+=5;data.activities++;save()}}
+function replyTutor(){let n=$('nameAnswer').value.trim();$('tutorReply').textContent=n?'좋아요, '+n+'! 만나서 반가워요. (Great, '+n+'! Nice to meet you.)':'Type a name first.';if(n){speak('만나서 반가워요','ko-KR');data.xp+=2;save()}}
+function startRecognition(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('speechResult').textContent='Speech recognition is not available in this browser. You can still listen and repeat, or try a supported browser.';return}let r=new SR();r.lang='ko-KR';r.interimResults=false;r.onresult=e=>{let t=e.results[0][0].transcript;$('speechResult').textContent='I heard: '+t+(t.includes('안녕하세요')?' — Great attempt!':' — Nice try! Listen once more and repeat.');data.xp+=3;save()};r.onerror=()=>{$('speechResult').textContent='I could not detect that clearly. Try again in a quiet place.'};r.start()}
+function resetProgress(){if(confirm('Reset all saved progress on this device?')){data={xp:0,activities:0,reviewed:0,challenges:0,streak:0,lastDay:''};save()}}
+drawCard();renderStats();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

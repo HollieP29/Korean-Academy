@@ -58,7 +58,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
  <div class="card" style="margin-top:14px"><div class="row between"><b>Today's learning goal</b><b id="goalLabel">0 / 3 activities</b></div><div class="progress" style="margin:10px 0"><span id="goalBar"></span></div><div class="muted">Try one Hangul activity, one flashcard round and one speaking exercise.</div></div>
 </section>
 <section id="hangul">
- <div class="section-title"><div><h2>Hangul Academy · Beginner · Version 3.2</h2><div class="muted">Learn the Korean alphabet in small, friendly steps.</div></div><span>🌱</span></div>
+ <div class="section-title"><div><h2>Hangul Academy · Beginner · Version 3.3</h2><div class="muted">Learn the Korean alphabet in small, friendly steps.</div></div><span>🌱</span></div>
  <div class="card"><div class="row between"><b>Your Hangul pathway</b><span class="pill" style="background:#f1edff;color:#6547cf;border-color:#e5defb">5 lessons</span></div><div class="progress" style="margin:10px 0"><span id="hangulPathBar" style="width:0%"></span></div><div class="tiny-note" id="hangulPathLabel">Start with consonants, then vowels, then build syllables.</div></div>
  <div class="hangul-tabs" role="tablist"><button class="active" data-hlesson="consonantLesson">1 · Consonants</button><button data-hlesson="vowelLesson">2 · Vowels</button><button data-hlesson="blockLesson">3 · Syllable blocks</button><button data-hlesson="readingLesson">4 · Reading</button><button data-hlesson="writingLesson">5 · Writing</button><button data-hlesson="quizLesson">⭐ Quick quiz</button></div>
  <div id="consonantLesson" class="hangul-panel active">
@@ -96,7 +96,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
    </select>
    <div class="lesson" style="margin-top:12px"><div class="row between"><b>✍️ Stroke-by-stroke guide</b><span class="tiny-note" id="strokeCounter">Stroke 1</span></div><canvas id="writingCanvas" aria-label="Hangul tracing and writing area" style="display:block;width:100%;height:260px;background:#fff;border:2px dashed #d9cff8;border-radius:14px;touch-action:none"></canvas><div class="row" style="margin-top:10px"><button class="btn primary" onclick="playStrokeGuide()" id="playStrokeBtn">▶ Play stroke guide</button><button class="btn" onclick="nextStrokeGuide()">Next stroke →</button></div></div>
    <div class="row"><button class="btn" onclick="clearWritingCanvas()">Clear and try again</button><button class="btn" onclick="toggleWritingGuide()" id="guideToggle">Hide guide</button><button class="btn alt" onclick="checkWriting()">⭐ Smart Check</button></div>
-   <div class="lesson" aria-live="polite"><b id="writingScoreTitle">Your writing score will appear here</b><div class="progress" style="margin:9px 0"><span id="writingScoreBar" style="width:0%"></span></div><div class="feedback" id="writingFeedback">Write the character, then tap Smart Check.</div></div>
+   <div class="lesson" aria-live="polite"><b id="writingScoreTitle">Your writing score will appear here</b><div class="progress" style="margin:9px 0"><span id="writingScoreBar" style="width:0%"></span></div><div class="feedback" id="writingFeedback">Write the character, then tap Smart Check.</div><div class="tiny-note" id="writingBreakdown" style="margin-top:9px">Stroke order and individual stroke feedback will appear here after Smart Check.</div></div>
+   <div class="lesson"><b>📚 Letters to practise again</b><p class="tiny-note" id="writingWeakLetters">Your practice history will appear here after your first check.</p></div>
    <p class="tiny-note" id="writingTip">Tip: follow the moving purple stroke. Korean letters are usually written from top to bottom and left to right.</p>
    <button class="btn primary" onclick="finishHangulLesson(4)">I practised writing · +5 XP</button>
   </div>
@@ -140,7 +141,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
  <div class="section-title"><div><h2>Your progress</h2><div class="muted">Your progress is saved on this device.</div></div></div>
  <div class="card"><div class="row between"><b>Current level</b><b id="levelDetail">Beginner</b></div><div class="progress" style="margin:12px 0"><span id="levelBar"></span></div><p class="muted" id="xpNext">Earn XP by completing learning activities.</p><hr style="border:0;border-top:1px solid #eeeaf8;margin:18px 0"><div class="row between"><span>Activities completed</span><b id="activities">0</b></div><div class="row between"><span>Flashcards reviewed</span><b id="reviewed">0</b></div><div class="row between"><span>Daily challenges</span><b id="challenges">0</b></div><button class="btn" style="margin-top:16px" onclick="resetProgress()">Reset progress</button></div>
 </section>
-<footer>Korean Academy · Version 3.1 learning prototype · Keep practising a little every day 🌷</footer>
+<footer>Korean Academy · Version 3.3 learning prototype · Keep practising a little every day 🌷</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -200,32 +201,50 @@ function startWriting(e){e.preventDefault();if(writingAnim){cancelAnimationFrame
 function moveWriting(e){if(!writingDrawing)return;e.preventDefault();writingCurrentStroke.push(writingPoint(e));drawWritingGuide()}
 function stopWriting(){if(!writingDrawing)return;writingDrawing=false;writingCurrentStroke=[];drawWritingGuide()}
 function checkWriting(){
- const paths=templateFor($('writingCharacter').value),r=$('writingCanvas').getBoundingClientRect();
+ const paths=templateFor($('writingCharacter').value),r=$('writingCanvas').getBoundingClientRect(),ch=$('writingCharacter').value;
  if(!writingUserStrokes.length||writingUserStrokes.every(st=>st.length<2)){$('writingFeedback').textContent='Try writing the character first, then tap Smart Check.';return}
- // Compare sampled points in screen pixels in BOTH directions. This prevents a
- // long or messy scribble from earning full marks just because it passes near the guide.
- function sample(strokes){const out=[];strokes.forEach(st=>{if(!st||!st.length)return;for(let i=0;i<st.length;i++){const p=st[i];out.push({x:p.x*r.width,y:p.y*r.height});if(i){const a=st[i-1],d=Math.hypot((p.x-a.x)*r.width,(p.y-a.y)*r.height),steps=Math.max(1,Math.ceil(d/5));for(let j=1;j<steps;j++){const f=j/steps;out.push({x:(a.x+(p.x-a.x)*f)*r.width,y:(a.y+(p.y-a.y)*f)*r.height})}}}});return out}
- const refs=sample(paths),user=sample(writingUserStrokes);
- if(!refs.length||!user.length){$('writingFeedback').textContent='Try writing the character first, then tap Smart Check.';return}
- function nearestDistance(p,arr){let best=Infinity;for(const q of arr){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best)best=d}return best}
- const tolerance=Math.max(8,Math.min(r.width,r.height)*.045);
- const refCoverage=refs.filter(p=>nearestDistance(p,user)<=tolerance).length/refs.length;
- const userAccuracy=user.filter(p=>nearestDistance(p,refs)<=tolerance).length/user.length;
- const countRatio=Math.min(paths.length,writingUserStrokes.length)/Math.max(paths.length,writingUserStrokes.length);
- function pathLength(strokes){let total=0;strokes.forEach(st=>{for(let i=1;i<st.length;i++)total+=Math.hypot((st[i].x-st[i-1].x)*r.width,(st[i].y-st[i-1].y)*r.height)});return total}
- const expectedLength=pathLength(paths),actualLength=pathLength(writingUserStrokes);
- const lengthRatio=expectedLength&&actualLength?Math.min(expectedLength,actualLength)/Math.max(expectedLength,actualLength):0;
- let score=Math.round(100*(refCoverage*.48+userAccuracy*.32+countRatio*.10+lengthRatio*.10));
- // Shape similarity is approximate; reserve 100 for a genuinely near-identical trace.
- if(refCoverage<.97||userAccuracy<.97||countRatio<.99||lengthRatio<.90)score=Math.min(score,98);
- score=Math.max(0,Math.min(98,score));
- $('writingScoreTitle').textContent='Your practice score: '+score+'/100';$('writingScoreBar').style.width=score+'%';
- $('writingFeedback').textContent=score>=85?'Excellent! Your character is close to the guide. Check the stroke order and keep practising.':score>=65?'Good effort! Some parts are outside the guide. Try matching the shape and number of strokes more closely.':score>=40?'You are getting there. Watch the stroke guide and check the size, direction and placement of each line.':'Not quite yet. Your writing is quite different from the target. Watch the animated guide and try again one stroke at a time.';
+ const usable=writingUserStrokes.filter(st=>st&&st.length>=2);
+ function points(st){const out=[];for(let i=0;i<st.length;i++){const p=st[i];out.push({x:p.x*r.width,y:p.y*r.height});if(i){const a=st[i-1],d=Math.hypot((p.x-a.x)*r.width,(p.y-a.y)*r.height),steps=Math.max(1,Math.ceil(d/5));for(let j=1;j<steps;j++){const f=j/steps;out.push({x:(a.x+(p.x-a.x)*f)*r.width,y:(a.y+(p.y-a.y)*f)*r.height})}}}return out}
+ const refPaths=paths.map(st=>points(st.map(([x,y])=>({x,y}))));
+ const userPaths=usable.map(points);
+ function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+ function directedCoverage(a,b,tol){return a.length?a.filter(p=>b.some(q=>dist(p,q)<=tol)).length/a.length:0}
+ function pathLen(a){let n=0;for(let i=1;i<a.length;i++)n+=dist(a[i-1],a[i]);return n}
+ function strokeFit(a,b,tol){const cov=directedCoverage(a,b,tol),acc=directedCoverage(b,a,tol),la=pathLen(a),lb=pathLen(b),len=la&&lb?Math.min(la,lb)/Math.max(la,lb):0;const a0=a[0],a1=a[a.length-1],b0=b[0],b1=b[b.length-1];const forward=(dist(a0,b0)+dist(a1,b1))/(2*tol);const direction=Math.max(0,1-forward);return Math.max(0,Math.min(1,cov*.38+acc*.32+len*.15+direction*.15))}
+ const tolerance=Math.max(9,Math.min(r.width,r.height)*.055);
+ const n=Math.max(refPaths.length,userPaths.length),fits=[];for(let i=0;i<n;i++)fits.push(i<refPaths.length&&i<userPaths.length?strokeFit(refPaths[i],userPaths[i],tolerance):0);
+ const shape=refPaths.length?fits.slice(0,refPaths.length).reduce((a,b)=>a+b,0)/refPaths.length:0;
+ const count=Math.min(refPaths.length,userPaths.length)/Math.max(refPaths.length,userPaths.length);
+ // Compare each drawn stroke with every expected stroke to detect likely order swaps.
+ const matrix=userPaths.map(u=>refPaths.map(ref=>strokeFit(ref,u,tolerance)));
+ const assigned=matrix.map(row=>row.indexOf(Math.max(...row)));
+ let orderCorrect=0;for(let i=0;i<assigned.length;i++){if(assigned[i]===i)orderCorrect++}
+ const orderScore=assigned.length?orderCorrect/Math.max(refPaths.length,userPaths.length):0;
+ let score=Math.round(100*(shape*.68+count*.17+orderScore*.15));
+ if(usable.length!==paths.length)score=Math.min(score,Math.round(84*count+16*shape));
+ score=Math.max(0,Math.min(99,score));
+ const weakest= fits.findIndex(v=>v<.72);
+ let feedback='';
+ if(usable.length<paths.length)feedback='You drew '+usable.length+' stroke(s), but this character guide has '+paths.length+'. Add the missing stroke(s), then check again.';
+ else if(usable.length>paths.length)feedback='You drew extra strokes. Try using '+paths.length+' separate stroke(s), following the guide.';
+ else if(orderScore<.99)feedback='Check your stroke order. The guide expects stroke '+(Math.max(0,assigned.findIndex((v,i)=>v!==i)+1))+' to be different. Try the numbered guide again.';
+ else if(weakest>=0)feedback='Stroke '+(weakest+1)+' needs more practice. Compare its direction, length and position with the pale guide.';
+ else if(score>=85)feedback='Excellent! Your strokes are close to the guide and in the expected order.';
+ else feedback='Good effort. Compare the purple strokes with the pale guide and try to improve their shape and placement.';
+ $('writingScoreTitle').textContent='Your practice score: '+score+'/100';$('writingScoreBar').style.width=score+'%';$('writingFeedback').textContent=feedback;
+ const lines=paths.map((p,i)=>'Stroke '+(i+1)+': '+(i<fits.length?Math.round(fits[i]*100)+'% shape match':'missing')).join(' · ');
+ $('writingBreakdown').textContent='Stroke-by-stroke: '+lines+' | Order: '+Math.round(orderScore*100)+'%';
+ let history={};try{history=JSON.parse(localStorage.getItem('ka-writing-mastery')||'{}')}catch(e){history={}}
+ const prev=history[ch]||{tries:0,best:0,last:0};prev.tries++;prev.best=Math.max(prev.best,score);prev.last=score;history[ch]=prev;localStorage.setItem('ka-writing-mastery',JSON.stringify(history));
+ const weak=Object.entries(history).filter(([k,v])=>v.last<75).sort((a,b)=>a[1].last-b[1].last);
+ $('writingWeakLetters').textContent=weak.length?weak.map(([k,v])=>k+' (latest '+v.last+'/100; best '+v.best+'/100)').join(' · '):'No letters currently flagged for extra practice. Keep checking your writing to build your history.';
  data.xp+=2;save()
 }
+function showWritingHistory(){let history={};try{history=JSON.parse(localStorage.getItem('ka-writing-mastery')||'{}')}catch(e){history={}}const weak=Object.entries(history).filter(([k,v])=>v.last<75).sort((a,b)=>a[1].last-b[1].last);$('writingWeakLetters').textContent=weak.length?weak.map(([k,v])=>k+' (latest '+v.last+'/100; best '+v.best+'/100)').join(' · '):'No letters currently flagged for extra practice. Keep checking your writing to build your history.'}
+
 const writingCanvas=$('writingCanvas');if(writingCanvas){writingCanvas.addEventListener('pointerdown',startWriting);writingCanvas.addEventListener('pointermove',moveWriting);writingCanvas.addEventListener('pointerup',stopWriting);writingCanvas.addEventListener('pointercancel',stopWriting);window.addEventListener('resize',()=>{if(document.getElementById('writingLesson').classList.contains('active'))setupWritingCanvas()})}
 const writingTab=document.querySelector('[data-hlesson="writingLesson"]');if(writingTab)writingTab.addEventListener('click',()=>setTimeout(setupWritingCanvas,30));$('writingCharacter').addEventListener('change',()=>{clearWritingCanvas();drawWritingGuide()});
-fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();
+fillBuilder();newHangulQuestion();newReadingQuestion();updateHangulPath();showWritingHistory();
 const cards=[['안녕하세요','Hello'],['감사합니다','Thank you'],['네','Yes'],['아니요','No'],['물','Water'],['친구','Friend'],['사랑','Love'],['학교','School'],['노래','Song'],['춤','Dance'],['가수','Singer'],['무대','Stage']];
 let ci=0,flipped=false;
 function drawCard(){$('frontWord').textContent=flipped?cards[ci][1]:cards[ci][0];$('backWord').textContent=flipped?cards[ci][0]:'Tap to reveal the meaning';$('cardCount').textContent=(ci+1)+' / '+cards.length}
