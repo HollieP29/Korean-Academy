@@ -1,8 +1,8 @@
-# Korean Academy — Version 3.1
+# Korean Academy — Version 3.2
 
 A responsive beginner Korean learning web app.
 
-## Version 3.1 update
+## Version 3.2 update
 - Adds Lesson 5: Hangul writing practice with a touch- and stylus-friendly drawing canvas.
 - Lets learners choose basic consonants, vowels and simple syllables to trace.
 - Includes clear/reset and show/hide guide controls.
@@ -18,3 +18,6 @@ A responsive beginner Korean learning web app.
 
 ## Notes
 This is a writing/drawing practice area, not automatic handwriting recognition or scoring. It is a web app/PWA prototype, not a native App Store app. Speech features depend on browser and device support. Progress is stored locally in the browser on the device being used.
+
+
+Version 3.2 adds an animated Hangul stroke-order guide and an approximate handwriting shape-match score. Scores are learning feedback, not formal handwriting assessment.
