@@ -33,6 +33,12 @@ textarea{min-height:90px} .progress{height:10px;border-radius:99px;background:#e
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lettergrid{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:520px){.stats{gap:7px}.stat{padding:12px}.stat b{font-size:1.15rem}.grid{grid-template-columns:1fr}.lettergrid{grid-template-columns:repeat(4,1fr)}}
+
+.feedback.correct{background:#e8f8ee!important;color:#176b38!important;border:1px solid #a9e2bd!important;padding:12px 14px;border-radius:12px;font-weight:700}
+.feedback.wrong{background:#fff0f0!important;color:#a52b35!important;border:1px solid #f0b5ba!important;padding:12px 14px;border-radius:12px;font-weight:700}
+#courseOptions button.is-correct{background:#e0f5e8!important;border:2px solid #279653!important;color:#145d32!important}
+#courseOptions button.is-wrong{background:#ffebeb!important;border:2px solid #d94b55!important;color:#98232d!important}
+
 </style></head>
 <body>
 <header><div class="top"><div class="brand">🌸 Korean Academy</div><div class="pill">Your Korean journey</div></div>
@@ -274,8 +280,23 @@ let courseDone=JSON.parse(localStorage.getItem('ka-course-done')||'[false,false,
 if(!Array.isArray(courseDone))courseDone=[false,false,false,false,false,false];
 while(courseDone.length<courseUnits.length)courseDone.push(false);
 function renderCourseUnits(){const holder=$('courseUnits');if(!holder)return;holder.innerHTML=courseUnits.map((u,i)=>`<button class="course-unit ${i===currentCourseUnit?'active ':''}${courseDone[i]?'done':''}" onclick="selectCourseUnit(${i})"><span>${u.icon}</span><b>Unit ${i+1}: ${u.title}</b><small>${courseDone[i]?'Completed':'Beginner lesson'}</small></button>`).join('');const n=courseDone.filter(Boolean).length;$('courseProgressLabel').textContent=n+' of '+courseUnits.length+' units';$('courseProgressBar').style.width=(n/courseUnits.length*100)+'%'}
-function selectCourseUnit(i){currentCourseUnit=Math.max(0,Math.min(courseUnits.length-1,i));const u=courseUnits[currentCourseUnit];$('courseLessonTitle').textContent='Unit '+(currentCourseUnit+1)+' · '+u.title;$('courseLessonIntro').textContent=u.intro;$('courseKorean').textContent=u.ko;$('courseRoman').textContent=u.roman;$('courseMeaning').textContent=u.meaning;$('courseTip').textContent=u.tip;$('courseQuestion').textContent=u.question;$('courseOptions').innerHTML=u.options.map(o=>`<button onclick="answerCourse('${o.replace(/'/g,"\'")}')">${o}</button>`).join('');$('courseFeedback').textContent='Choose an answer to check your understanding.';renderCourseUnits()}
-function answerCourse(answer){const u=courseUnits[currentCourseUnit];if(answer===u.answer){$('courseFeedback').textContent='Correct! You understood this lesson. Well done!';$('courseOptions').querySelectorAll('button').forEach(b=>b.disabled=true)}else{$('courseFeedback').textContent='Not quite. Try again, and look back at the Korean phrase and meaning.'}}
+function selectCourseUnit(i){currentCourseUnit=Math.max(0,Math.min(courseUnits.length-1,i));const u=courseUnits[currentCourseUnit];$('courseLessonTitle').textContent='Unit '+(currentCourseUnit+1)+' · '+u.title;$('courseLessonIntro').textContent=u.intro;$('courseKorean').textContent=u.ko;$('courseRoman').textContent=u.roman;$('courseMeaning').textContent=u.meaning;$('courseTip').textContent=u.tip;$('courseQuestion').textContent=u.question;$('courseOptions').innerHTML=u.options.map(o=>`<button onclick="answerCourse('${o.replace(/'/g,"\'")}')">${o}</button>`).join('');$('courseFeedback').className='feedback';$('courseFeedback').textContent='Choose an answer to check your understanding.';renderCourseUnits()}
+function answerCourse(answer){
+ const u=courseUnits[currentCourseUnit];
+ const feedback=$('courseFeedback');
+ const buttons=[...$('courseOptions').querySelectorAll('button')];
+ buttons.forEach(b=>b.classList.remove('is-correct','is-wrong'));
+ if(answer===u.answer){
+  feedback.className='feedback correct';
+  feedback.textContent='✓ Correct! “'+u.answer+'” is the right answer. Well done!';
+  buttons.forEach(b=>{if(b.textContent.trim()===u.answer)b.classList.add('is-correct');b.disabled=true});
+ }else{
+  feedback.className='feedback wrong';
+  feedback.textContent='✕ Not quite — “'+answer+'” is not correct. Try another answer.';
+  const chosen=buttons.find(b=>b.textContent.trim()===answer);
+  if(chosen)chosen.classList.add('is-wrong');
+ }
+}else{$('courseFeedback').textContent='Not quite. Try again, and look back at the Korean phrase and meaning.'}}
 function completeCourseUnit(){if(!courseDone[currentCourseUnit]){courseDone[currentCourseUnit]=true;localStorage.setItem('ka-course-done',JSON.stringify(courseDone));data.xp+=10;data.activities++;save();renderCourseUnits();$('courseFeedback').textContent='Unit completed! +10 XP. You can revisit it whenever you like.'}else $('courseFeedback').textContent='This unit is already marked complete. You can practise it again.'}
 function previousCourseUnit(){selectCourseUnit((currentCourseUnit+courseUnits.length-1)%courseUnits.length)}
 function nextCourseUnit(){selectCourseUnit((currentCourseUnit+1)%courseUnits.length)}
